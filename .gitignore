@@ -1,0 +1,7 @@
+.DS_Store
+# Word lock files
+~$*
+.playwright-mcp/
+__pycache__/
+# the source Word file: download it to re-run tools/convert.py (see README)
+*.docx
