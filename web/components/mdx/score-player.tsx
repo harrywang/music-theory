@@ -1,6 +1,5 @@
 'use client';
 
-import { basePath } from '@/lib/shared';
 import { useEffect, useRef, useState } from 'react';
 import { Download, Gauge, Loader2, Maximize2, Minimize2, Pause, Play, Repeat, Square, Timer } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -10,7 +9,7 @@ import { labels } from '@/lib/labels';
 
 // alphaTab is loaded from /public/alphatab (copied there by scripts/sync-content.mjs) rather
 // than bundled: its worker and audio worklet need a plain script URL to start from.
-const BASE = `${basePath}/alphatab`;
+const BASE = '/alphatab';
 const SCRIPT = `${BASE}/alphaTab.min.js`;
 
 // Standard notation only, played on piano. A block that starts its own \\track (e.g. a grand staff)

@@ -1,5 +1,4 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import { basePath } from '@/lib/shared';
 import { i18nProvider } from 'fumadocs-ui/i18n';
 import type { Metadata } from 'next';
 import { Geist, JetBrains_Mono } from 'next/font/google';
@@ -38,7 +37,7 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]'
       suppressHydrationWarning
     >
       <body className="flex flex-col min-h-screen">
-        <RootProvider i18n={i18nProvider(translations, lang)} search={{ options: { api: `${basePath}/api/search` } }}>{children}</RootProvider>
+        <RootProvider i18n={i18nProvider(translations, lang)}>{children}</RootProvider>
       </body>
     </html>
   );
