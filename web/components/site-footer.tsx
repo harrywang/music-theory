@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { basePath } from '@/lib/shared';
 import { cn } from '@/lib/utils';
 import { labels } from '@/lib/labels';
 
@@ -18,7 +19,7 @@ export function SiteFooter({ className, lang }: { className?: string; lang?: str
         title={t.viewSource}
         className="inline-flex items-center justify-center rounded-full p-1 transition-colors hover:bg-muted"
       >
-        <Image src="/github.svg" alt="GitHub" width={20} height={20} className="dark:invert" />
+        <Image src={`${basePath}/github.svg`} alt="GitHub" width={20} height={20} className="dark:invert" />
       </a>
       <span>
         {t.madeBy}{lang?.startsWith('zh') ? '' : ' '}
