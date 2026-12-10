@@ -295,7 +295,7 @@ description: 《实用乐理入门》的两个版本，基于同一份文本。
 
 writeFileSync(
   join(docsDir, 'meta.json'),
-  JSON.stringify({ title: 'A Practical Approach to Understanding Music Theory', pages: ['index', ...BOOKS.map((b) => b.slug)] }, null, 2) + '\n',
+  JSON.stringify({ title: 'Practical Music Theory', pages: ['index', ...BOOKS.map((b) => b.slug)] }, null, 2) + '\n',
 );
 writeFileSync(
   join(docsDir, 'meta.zh.json'),
