@@ -77,7 +77,7 @@ def body_of(xhtml: str) -> str:
     return html
 
 
-def tidy(md: str) -> str:
+def tidy(md: str, sizes: dict) -> str:
     lines = []
     for line in md.split("\n"):
         s = line.strip()
@@ -98,6 +98,14 @@ def tidy(md: str) -> str:
     # A caption directly after its figure: keep it on the figure's line, in italics.
     md = re.sub(r"(!\[[^\]]*\]\(images/[^)]+\))\n\nFIGCAPTION:(.*)", lambda m: f"{m.group(1)}*{m.group(2).strip()}*", md)
     md = re.sub(r"FIGCAPTION:(.*)", lambda m: f"*{m.group(1).strip()}*", md)
+    # A full-width figure printed in the same paragraph as the text after it gets its own line. Small symbols
+    # (an accidental before its description) stay inline.
+    md = re.sub(
+        r"^(!\[[^\]]*\]\(images/([^)]+)\))(?=[^\s*])",
+        lambda m: m.group(1) + ("\n\n" if sizes.get(m.group(2), 999) > 100 else ""),
+        md,
+        flags=re.M,
+    )
     md = re.sub(r"\n{3,}", "\n\n", md)
     return md.strip() + "\n"
 
@@ -116,7 +124,7 @@ def main() -> None:
             return (src / name).read_text(encoding="utf-8")
 
         def convert(name: str) -> str:
-            return tidy(pandoc(body_of(read(name))))
+            return tidy(pandoc(body_of(read(name))), sizes)
 
         if OUT.exists():
             shutil.rmtree(OUT)

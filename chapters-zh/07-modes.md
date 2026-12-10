@@ -4,29 +4,71 @@
 
 ![伊奥尼亚调式。](images/Ionian.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts common
+\barlineright lightlight :8 G4 A4 B4 C5 D5 E5 F#5 G5
+```
+
 下一种调式叫作**多利亚**（DORIAN）调式，它的构成与自然小调音阶相同。不过，在这个音阶中，第 6 音级升高一个半音。
 
 ![多利亚调式。](images/Dorian.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts common
+\barlineright lightlight :8 A4 B4 C5 D5 E5 F#5{txt "▲"} G5 A5
+```
 
 第三种调式叫作**弗里几亚**（PHRYGIAN）调式，它的构成是自然小调音阶降低第 2 音级。
 
 ![弗里几亚调式。](images/Phrygian.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts common
+\barlineright lightlight :8 B4 C5{txt "▼"} D5 E5 F#5 G5 A5 B5
+```
+
 第四种调式叫作**利底亚**（LYDIAN）调式，它的构成是大调音阶升高第 4 音级。
 
 ![利底亚调式。](images/Lydian.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts common
+\barlineright lightlight :8 C4 D4 E4 F#4{txt "▲"} G4 A4 B4 C5
+```
 
 第五种调式叫作**混合利底亚**（MIXOLYDIAN）调式，它的构成是大调音阶降低第 7 音级。
 
 ![混合利底亚调式。](images/Mixolydian.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts common
+:8 D4 E4 F#4 G4 A4 B4 C5{txt "▼"} D5
+```
+
 第六种调式叫作**爱奥利亚**（AEOLIAN）调式，它的构成与自然小调音阶相同。
 
 ![爱奥利亚调式。](images/AeolianMode-300x76.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts common
+:8 E4 F#4 G4 A4 B4 C5 D5 E5
+```
+
 第七种调式叫作**洛克里亚**（LOCRIAN）调式。这种调式很难讨论，因为找不到一个类比，能把它和我们在即兴中常用的东西作比较。所以我们用半音/全音公式 H-W-W-H-W-W-W 来表示洛克里亚调式。
 
 ![洛克里亚调式。](images/Locrian.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts common
+\barlineright lightlight :8 F#4 G4 A4 B4 C5 D5 E5 F#5
+```
 
 ## 我们如何使用音阶
 
@@ -35,6 +77,12 @@
 下面的例子勾勒出了呼应手法
 
 ![呼应手法。](images/CallandResponse.jpg)
+
+```alphatex
+\tempo 100
+\clef G2 \ts 4 4
+:4 F4{txt "Antecednt/Call"} Bb4 A4 C5 | \barlineright dashed D5 G4 F4 r | F4{txt "Consequent/Response"} G4 D5 Bb4 | \barlineright lightlight A4 G4 F4 r
+```
 
 换句话说，先有一个小节结构均衡的乐句或旋律，通常是四个或六个小节（不过为了简单起见，我们用两个小节）。接着是另一段长度和调都相同的旋律，跟在第一段旋律之后，合成一个更大的单元，从而在作品中体现出平衡与统一。
 
@@ -49,5 +97,11 @@
 从一个简单的两音主要主题开始，用彼此相距一个全音的 A 和 B 两个音来生成创作素材。我们先用两个音，是为了把每一种音乐构成手法单独拿出来学习。有了经验之后，一位老练的作曲家可以把下面列出的规则用在整个音阶和原创旋律上，甚至创造出自己的一套规则来遵循。好的作曲家会勾画出如何通过变奏扩展旋律的想法。我们从 B 音开始，按照音程结构倒过来走，也就是造出主要主题的镜像，以此扩展最初的陈述，这叫作**逆行**（RETROGRADE）。作曲家还可以根据音程关系把原主题倒置，创造出更多素材，这叫作**倒影**（INVERSION）。最后，我们可以把那个新的逆行动机再倒置，从而创造出旋律整体的又一部分。
 
 ![一行五线谱，展示主要主题、逆行、倒影和逆行倒影。](images/CompositionTechniques.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 2
+\barlineright lightlight :1 A4{txt "Main Theme"} B4 | \barlineright lightlight A4{txt "Retrograde"} G4 | \barlineright lightlight B4{txt "Inversion"} A4 | \barlineright lightlight G4{txt "Retrograde Inversion"} A4
+```
 
 一旦构建出一段扎实的旋律，作曲家就可以用简单的数学和音程测量把作品向上或向下移调，引出新的旋律动机，然后再移调那个旋律动机，如此往复，产生出看似无穷无尽的音乐材料。为一段旋律创作多个版本，也会提示该选择哪种和声结构，或者是否要自己创造一种。旋律中音与音之间的间隔，还可以决定作曲家用来写出一段旋律的节奏时值，或者决定旋律在讲故事的过程中何时出现。

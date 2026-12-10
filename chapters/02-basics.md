@@ -54,11 +54,15 @@ Now that we have a staff with a clef, it is time to learn how notes operate on t
 
 Since we learned the treble clef first and we also call it the G clef that is where we will start.
 
-![The musical alphabet with a treble clef.](images/MusicalAlphabitTreble.jpg)We can find the “G” note that the treble clef introduced us to in the previous section. Once we have located that we begin to use our understanding of the ABC order with a simple rule, move line to space to line to space in strict rotation. These are the tones or notes that live on a treble clef.
+![The musical alphabet with a treble clef.](images/MusicalAlphabitTreble.jpg)
+
+We can find the “G” note that the treble clef introduced us to in the previous section. Once we have located that we begin to use our understanding of the ABC order with a simple rule, move line to space to line to space in strict rotation. These are the tones or notes that live on a treble clef.
 
 We do the same thing with the bass clef. Starting on the “F” line, the two dots next to the clef surround the note “F”, and fill in the rest in ABC order line to space to line to space.
 
-![The musical alphabet with a bass clef.](images/MusicalAlphabitBass.jpg)Now we know four things about reading music:
+![The musical alphabet with a bass clef.](images/MusicalAlphabitBass.jpg)
+
+Now we know four things about reading music:
 
 1.  Every clef has an identifying mark that gives us a particular starting note.
 2.  Once we identify that mark, we move from line to space to line in alternation.

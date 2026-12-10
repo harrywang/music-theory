@@ -8,15 +8,31 @@
 
 ![两种音程。](images/IntervalVoicings.jpg)*旋律音程 · 和声音程*
 
+```alphatex
+\tempo 80
+\clef G2 \ts common
+:2 F4{txt "Melodic"} C5 | :1 (F4 C5){txt "Harmonic"}
+```
+
 当两个音分开发出，但彼此足够接近、能让人推断出一种旋律关系时，我们称之为**旋律的**（MELODIC）音程。当两个音作为一个不完整的和弦同时发出时，我们说它们是**和声的**（HARMONIC）音程，因为它们暗示了一个或多个和声。旋律音程有一种特定的**音色**（TIMBRE），也就是音质，经过练习后，无论有没有钢琴键盘都能辨认出来。和声音程同样有一种可以辨认的特定音质或音色。上例中用到的音是 F 和 C。坐到钢琴前，在键盘上随便哪里找到这两个音弹一弹。提示一下：F 是三个一组的黑键前面的第一个白键；C 是两个一组的黑键前面的第一个白键。这个数学规律在整架钢琴键盘上处处成立。
 
 ![钢琴键盘，标出了各个音。](images/PianoKeyboard-300x137.jpg)
+
+```piano
+C4 B4 book
+```
 
 把它们分开听，再合起来听。听听它们在两种情形下彼此如何呼应。但不要只想着死记这个声音，要试着把它吸收进去。尽可能多花时间在同一个音程上，直到你在哪里都能认出它，直到它成为你“词汇”的一部分，直到你再也忘不掉它。
 
 我们要学的第一个音程叫**同度**（UNISON）。它非常基础，如下例所示：两个不同的声部或声音，在同一音域里发出同一个音高（同一个音）。
 
 ![同度。](images/Unison.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 (E4 E4)
+```
 
 接下来要学的几个音程，在乐理运用的方方面面都会派上用场。我们将用它们来辨认复杂的旋律进行和和声进行。第一个叫**半音**（HALF-STEP）。在钢琴键盘上，从白键走到黑键，或从黑键走到白键，就是一个半音。整个键盘上只有两处不符合这个规律：E 和 F 之间，以及 B 和 C 之间，我们把它们称为自然半音。这两处之间没有黑键，因此彼此只相隔一个**半音**。
 
@@ -26,11 +42,23 @@
 
 ![一个半音。](images/HalfStep.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | F4
+```
+
 既然我们已经能看到、听到**半音**，接下来就进入顺理成章的下一个音程：**全音**（WHOLE-STEP）。显然，两个**半音**加在一起就是一个**全音**。在钢琴键盘上从白键到黑键时，这一点很容易看出来；但如果我们需要从 E 往上走一个**全音**，而为了符合某个特定的规律必须把 F 的音高**升高**（RAISE），该怎么办呢？我们会用一种叫**变音记号**（ACCIDENTAL）的符号。更具体地说，这里用到的变音记号叫**升号**（SHARP）。这样一改，我们就得到了升 F（F♯），也就是在整个键盘上反复出现的三个一组黑键中的第一个黑键。由于“E”和“F”之间是**自然半音**（NATURALLY OCCURING HALF STEPS），我们在音符左边加上这个**符号**（SYMBOL），告诉演奏者把 F 升高为**升 F**（F SHARP）。音乐人把这称为一个**全音**，因为把 F 升为升 F 就拉大了两个音之间的距离——我们把两个**半音**加在了一起。
 
 ## 一个全音
 
 ![一个全音。](images/Major2.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | F#4
+```
 
 讲音程讲到这里，我们先稍停一下，来讨论一下被称为**变音记号**的这些**符号**。等我们后面学习复杂的音程与和弦时，它们会变得极其重要。别担心，我们很快就回来。
 
@@ -66,9 +94,21 @@
 
 ![小二度。](images/HalfStep.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | F4
+```
+
 大二度：大二度也就是全音，或者说大调音阶的前两个音。
 
 ![大二度。](images/Major2.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | F#4
+```
 
 ## 色彩
 
@@ -78,37 +118,91 @@
 
 ![小三度。](images/Minor3.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts common
+:1 E4 | G4
+```
+
 大三度是四个半音，即大调音阶的第三级。
 
 ![大三度。](images/Major3.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts common
+:1 E4 | G#4
+```
 
 纯四度是五个半音，即大调或小调音阶的第四级。
 
 ![纯四度。](images/P4.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | A4
+```
+
 纯五度是七个半音，即大调或小调音阶的第五级。
 
 ![纯五度。](images/P5.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | B4
+```
 
 小六度是八个半音，即自然小调音阶的第六级。（第 33 页）
 
 ![小六度。](images/Minor6.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | C5
+```
+
 大六度是九个半音，即大调音阶的第六级。
 
 ![大六度。](images/Major6.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | C#5
+```
 
 小七度是十个半音，即自然小调音阶的第七级。
 
 ![小七度。](images/Minor7.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | D5
+```
+
 大七度是十一个半音，即大调音阶的第七级。
 
 ![大七度。](images/Major7.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | D#5
+```
+
 纯八度（八度）是十二个半音。
 
 ![纯八度。](images/Octave.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | E5
+```
 
 纯音程和不完全音程一样，都可以扩大和缩小。出现这种情况时，如果两音之间的距离被拉大，就应称为**增**音程；如果距离被缩小，就称为**减**音程。
 
@@ -116,17 +210,41 @@
 
 ![增五度。](images/Augmented5.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | B#4
+```
+
 减五度是六个半音。
 
 ![减五度。](images/Diminished5.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | Bb4
+```
 
 增四度也是六个半音。
 
 ![增四度。](images/Augmented4.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | A#4
+```
+
 减四度是五个半音。
 
 ![减四度。](images/Diminished4.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 E4 | Ab4
+```
 
 *注意 d5th 和 A4th 之间的相似之处。它们还有另一个名称：**三全音**（TRI-TONE）。三全音在数学上把八度恰好平分为两半。在听觉上这两个音程是一样的，但在乐理学习的许多地方，它们在功能和运用上有很大差别，这一点会在讲和声的部分讨论。另外，也请注意 d4th 和大三度之间的相似之处。*
 
@@ -138,45 +256,111 @@
 
 ![向下小二度。](images/Minor2Down-300x135.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | B4
+```
+
 向下大二度（M2）
 
 ![向下大二度。](images/Major2Down-300x132.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | Bb4
+```
 
 向下小三度（m3）
 
 ![向下小三度。](images/Minor3Down-300x137.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | A4
+```
+
 向下大三度（M3）
 
 ![向下大三度。](images/Major3Down-300x134.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | Ab4
+```
 
 向下纯四度（P4）
 
 ![向下纯四度。](images/P4Down-300x132.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | G4
+```
+
 向下纯五度（P5）
 
 ![向下纯五度。](images/P5Down-300x131.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | F4
+```
 
 向下小六度（m6）
 
 ![向下小六度。](images/Minor6Down-300x132.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | E4
+```
+
 向下大六度（M6）
 
 ![向下大六度。](images/Major6Down-300x132.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | Eb4
+```
 
 向下小七度（m7）
 
 ![向下小七度。](images/Minor7Down-300x134.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | D4
+```
+
 向下大七度（M7）
 
 ![向下大七度。](images/Major7Down-300x133.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | Db4
+```
+
 向下八度（纯）
 
 ![向下八度（纯）。](images/OctaveDown-300x132.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5 | C4
+```
 
 所有音程的声音都应当记住。这意味着要花足够多的时间在钢琴键盘上弹唱这些音程，并进行主动聆听。主动聆听是这样一种练习：学生把其他一切干扰都放到一边，只专注于要内化的那个音程。好学生不是练到弹对为止，而是练到不可能弹错为止。
 
@@ -186,11 +370,23 @@
 
 ![各个音程。](images/CompoundIntervals.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 (F4 G4 G5){txt "9th"} | (F4 A4 A5){txt "10th"} | (F4 Bb4 Bb5){txt "11th"} | (F4 D5 D6){txt "13th"}
+```
+
 ## 音程转位
 
 如前所述，当作曲家把一个音程翻转到另一个八度时，会影响这个音与周围其他音的关系。所有音程都有一个听起来和用起来都不一样的转位音程。音程可以被转位，也就是上下颠倒。例如，纯四度转位后变成纯五度，反之亦然。
 
 ![纯四度变为纯五度的示意。](images/IntervalInversion.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 C5{txt "P4"} | G4 | C5{txt "P5"} | G5
+```
 
 转位音程的关键是记住两件事：
 
@@ -198,6 +394,12 @@
 2.  要得到所需的转位，用 9 减去原来的数字。要验算的话，把得数和原音程相加，如果总和是 9，就算对了。
 
 ![向下小三度变为大六度的示意。](images/IntervalInversion1.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 F4{txt "m3"} | D4 | F4{txt "M6"} | D5
+```
 
 **用上面提供的音程例子练习这个方法。用这个简单的公式验算，然后去键盘上把它们找出来。**
 
@@ -222,13 +424,31 @@ P 是意大利语 *PIANO*（弱）的缩写。用 P 表示的段落要轻声演�
 
 ![弱（p）力度。](images/Piano.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy p}
+```
+
 很弱（pp，pianissimo）力度
 
 ![很弱（pp）力度。](images/Pianissimo-300x158.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy pp}
+```
+
 极弱（ppp，pianississimo）力度
 
 ![极弱（ppp）力度。](images/Pianissmo1-300x161.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy ppp}
+```
 
 如果作曲家希望演奏者奏得响，就用 F。它是意大利语 *FORTE*（强）的缩写。作曲家可能会连用好几个 F，告诉演奏者要尽可能地响。
 
@@ -236,13 +456,31 @@ P 是意大利语 *PIANO*（弱）的缩写。用 P 表示的段落要轻声演�
 
 ![强（f）力度。](images/Forte-1-300x168.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy f}
+```
+
 很强（ff，fortissimo）力度
 
 ![很强（ff）力度。](images/Fortissimo-300x171.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy ff}
+```
+
 极强（fff，fortississimo）力度
 
 ![极强（fff）力度。](images/Fortissimo1-300x171.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy fff}
+```
 
 在响与轻之间还有一些中间层次，也必须通过力度来表达。当作曲家希望某段音乐稍响或稍轻时，会在 P 或 F 前面加一个 M。M 是意大利语 *MODERATO* 的缩写，表示一种舒适的、“适中”的演奏音量。
 
@@ -250,9 +488,21 @@ P 是意大利语 *PIANO*（弱）的缩写。用 P 表示的段落要轻声演�
 
 ![中强（mf）力度。](images/MezzoForte-300x167.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy mf}
+```
+
 中弱（mp，mezzo piano）
 
 ![中弱（mp）力度。](images/MezzoPiano-300x167.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{dy mp}
+```
 
 尽管这套表达体系很直白，但从古至今的每位作曲家对音量及其含义都有自己的理解。比如，贝多芬（Beethoven）无论在什么事情上都抱有强烈的信念。可以说，他是西方音乐史上个性最激烈的人物之一。这意味着他的力度记号是他在那一刻所感受到的情绪的延伸。作为演奏者，我们必须了解这些，才能尽可能准确地表现出作品想要传达的情感。
 
@@ -266,17 +516,41 @@ P 是意大利语 *PIANO*（弱）的缩写。用 P 表示的段落要轻声演�
 
 ![谱表上一个短促、断开的音。](images/Staccato-300x154.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{st}
+```
+
 带有这个记号的音符要奏得平滑、连贯（连奏）。
 
 ![谱表上平滑、连贯的音。](images/Legato-300x134.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{slur s1} | E5{slur s1}
+```
 
 音符上方加一条短横线，告诉演奏者要给这个音以分量或强调。
 
 ![谱表上一个要求给音符分量的记号。](images/Emphasis-300x154.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{ten}
+```
+
 带有这个符号的音符，意思是给这个音一个重音，比标注的力度稍强一些。
 
 ![谱表上一个要求比标注力度稍强演奏的记号。](images/Accent-300x155.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 A4{ac}
+```
 
 有时我们会把两种奏法记号结合起来，给演奏者一个新的音乐指示。
 

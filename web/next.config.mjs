@@ -5,11 +5,13 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   reactStrictMode: true,
-  // The book has no contents page of its own: /docs opens the introduction.
-  async redirects() {
+  // alphaTab script, music font and soundfont: large, rarely changing files.
+  async headers() {
     return [
-      { source: '/docs', destination: '/docs/introduction', permanent: false },
-      { source: '/zh/docs', destination: '/zh/docs/introduction', permanent: false },
+      {
+        source: '/alphatab/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
     ];
   },
 };

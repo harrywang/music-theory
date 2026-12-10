@@ -22,9 +22,21 @@
 
 ![一个带高音谱号的五线谱。](images/GClef.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 G4{txt "G"}
+```
+
 我们要学的下一个谱号叫**低音**（BASS）谱号，或“F”谱号，它是第二常用的谱号。谱号旁边的两个点标出了音 F 的位置。
 
 ![一个带低音谱号的五线谱。](images/Fclef-300x92.jpeg)
+
+```alphatex
+\tempo 80
+\clef F4 \ts 4 4
+:1 F3{txt "F"}
+```
 
 ## 音域
 
@@ -54,11 +66,27 @@
 
 既然我们先学了高音谱号，而它又叫 G 谱号，那就从它开始吧。
 
-![高音谱号上的音名字母。](images/MusicalAlphabitTreble.jpg)我们可以找到上一节中高音谱号向我们介绍过的那个“G”音。找到它之后，我们就运用对字母（ABC）顺序的理解，按一条简单的规则来走：严格按照线、间、线、间的顺序轮流移动。这些就是高音谱号上的音。
+![高音谱号上的音名字母。](images/MusicalAlphabitTreble.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 G4{txt "G"} | A4{txt "A"} | B4{txt "B"} | C5{txt "C"} | D5{txt "D"} | E5{txt "E"} | F5{txt "F"}
+```
+
+我们可以找到上一节中高音谱号向我们介绍过的那个“G”音。找到它之后，我们就运用对字母（ABC）顺序的理解，按一条简单的规则来走：严格按照线、间、线、间的顺序轮流移动。这些就是高音谱号上的音。
 
 低音谱号也是同样的做法。从“F”线开始——谱号旁边的两个点圈住了音“F”——然后按字母（ABC）顺序，以线、间、线、间的方式填出其余的音。
 
-![低音谱号上的音名字母。](images/MusicalAlphabitBass.jpg)现在，我们对读谱已经知道了四件事：
+![低音谱号上的音名字母。](images/MusicalAlphabitBass.jpg)
+
+```alphatex
+\tempo 80
+\clef F4 \ts 4 4
+:1 A2{txt "A"} | B2{txt "B"} | C3{txt "C"} | D3{txt "D"} | E3{txt "E"} | F3{txt "F"} | G3{txt "G"}
+```
+
+现在，我们对读谱已经知道了四件事：
 
 1.  每个谱号都有一个识别标记，给我们一个特定的起始音。
 2.  找到这个标记后，我们就按线、间、线交替的方式移动。
@@ -68,6 +96,15 @@
 把高音谱号和低音谱号按我们学到的规则组成一个大谱表并标上音名，就会看到这些音排列整齐，并且以一个音为中心——这个音是所有学钢琴的人在第一天就会找到的，叫作**中央 C**（MIDDLE C）。在一台全尺寸的钢琴上，有一个 C 正好位于键盘的正中间，两边的音数完全相同。同时，这个音也正好位于**大谱表**的正中间，起着连接低音谱表和高音谱表的“结缔组织”般的作用。
 
 ![一个标有中央 C 的大谱表。](images/MusicalAlphabitGrandStaff.jpg)
+
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score} \clef G2 \ts 4 4
+:1 r | :1 r | :4 r C4{txt 'MIDDLE "C"'} D4{txt "D"} E4{txt "E"} | F4{txt "F"} G4{txt "G"} A4{txt "A"} B4{txt "B"} | C5{txt "C"} D5{txt "D"} E5{txt "E"} F5{txt "F"}
+\staff {score} \clef F4 \ts 4 4
+:4 A2{txt "A"} B2{txt "B"} C3{txt "C"} D3{txt "D"} | E3{txt "E"} F3{txt "F"} G3{txt "G"} A3{txt "A"} | B3{txt "B"} C4{txt "C"} r r | :1 r | :1 r
+```
 
 ## 音乐的数学
 

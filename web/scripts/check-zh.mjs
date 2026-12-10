@@ -1,6 +1,7 @@
-// Check that each chapters-zh/*.md translation keeps the structure of its source in chapters/.
+// Check that each chapters-zh/*.md translation keeps the structure of its source in chapters-v2/.
 // Run: node scripts/check-zh.mjs [file-substring]
 //  - same headings: same count, levels and order (so cross-reference anchors can be mapped by position);
+//  - figure blocks (```alphatex / piano / guitar / mermaid) byte-identical and in the same order;
 //  - same figures (image paths), in the same order;
 //  - no long run of untranslated English prose.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
@@ -9,12 +10,13 @@ import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
-const en = join(root, 'chapters');
+const en = join(root, 'chapters-v2');
 const zh = join(root, 'chapters-zh');
 const filter = process.argv[2] ?? '';
 
 const strip = (md) => md.replace(/^```[\s\S]*?^```$/gm, '');
 const headings = (md) => [...strip(md).matchAll(/^(#{1,6}) /gm)].map((m) => m[1].length);
+const blocks = (md) => [...md.matchAll(/^```(alphatex|piano|guitar|mermaid)\n[\s\S]*?^```$/gm)].map((m) => m[0]);
 const images = (md) => [...md.matchAll(/\]\((images\/[^)]+)\)/g)].map((m) => m[1]);
 
 let bad = 0;
@@ -34,6 +36,7 @@ for (const f of files) {
     problems.push(`${name}: ${x.length} in English, ${y.length} in Chinese; first difference at #${i + 1}`);
   };
   same('headings (count/levels/order)', headings(a), headings(b));
+  same('figure blocks (must be byte-identical)', blocks(a), blocks(b));
   same('figures', images(a), images(b));
   // Untranslated prose: a non-code, non-table line with 12+ consecutive English words.
   const english = strip(b)

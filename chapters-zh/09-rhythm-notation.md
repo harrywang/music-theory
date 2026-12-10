@@ -16,11 +16,25 @@
 
 ![全音符的记谱。](images/WholeNote.jpg)
 
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:1 F5{lyrics "Whole Note" beam up} | r{lyrics "Whole Rest"}
+```
+
 左边的全音符是一个空心圆圈，可以放在谱表的任何一个间或线上，演奏者必须奏满四拍。如果演奏者看到的是例子右边的符号，就必须保持安静四拍。
 
 二分音符
 
 ![二分音符的记谱。](images/HalfNote.jpg)
+
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:2 F5{lyrics "Half Note" beam up} r{txt "Half Rest"}
+```
 
 把全音符一分为二，就得到一个持续两拍的音符。这个音符是一个连着一条竖线的圆圈。音乐人把这条竖线叫作符干。符干很重要，因为随着我们不断把时值对半切分，它是辨认其他节奏的关键。这个例子右边的符号表示演奏者保持安静两拍。
 
@@ -30,17 +44,38 @@
 
 ![四分音符的记谱。](images/QuarterNote.jpg)
 
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:4 F5{lyrics "Quarter Note" beam up} r{txt "Quarter Rest"} :2 r
+```
+
 接下来，我们把二分音符切成两等份，得到的就是四分音符。这个音符是一个带符干的实心圆圈，时值为一拍。例子中紧挨着音符的那个“弯弯曲曲”的符号是四分休止符，它的时值同样是一拍。注意上面例子最右边的二分休止符：一个四分音符加一个四分休止符之后，在 4/4 拍里还剩两拍需要处理；最后这两拍的安静就用二分休止符来表示。
 
 八分音符
 
 ![八分音符的记谱。](images/EighthNote.jpg)
 
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:8 F5{lyrics "Eighth Note" beam up} r{txt "Eighth Rest"} :4 r :2 r
+```
+
 把四分音符一分为二，就得到八分音符。这个音符是一个带符干的实心圆圈，但符干顶端有一个小记号，音乐人称之为符尾。音符上的符尾越多，时值就越短。这是最需要理解的音符之一，因为它是所有音乐背后的节奏框架。这个音符的时值是半拍。事实上，较短的时值成了音乐人之间相互传达一首歌曲感觉的工具。他们把这称为**拍子细分**（SUBDIVIDING THE BEAT），意思是去感受计量单位之间的空隙，确保听众和其他演奏者都能感受到歌曲的律动。紧挨在八分音符右边的符号，即一条斜线加一个反向的符尾，就是时值相同的对应休止符（八分休止符）。
 
 十六分音符
 
 ![十六分音符的记谱。](images/SixteenthNote.jpg)
+
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:16 F5{lyrics "Sixteenth Note" beam up} r{txt "Sixteenth Rest"} :8 r :4 r :2 r
+```
 
 把八分音符再切成两半，就得到十六分音符，时值更短。即使在较慢的速度下，这个音符也走得很快。它是一个带符干的实心圆圈，符干上有两个符尾。对应的休止符时值相同，和它的音符一样，带有两个反向的符尾。
 
@@ -52,43 +87,120 @@
 
 ![四分音符数拍演示。](images/CountingQuarterNotes-300x128.jpeg)
 
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:4 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up}
+```
+
 *如果作曲家想要更短的八分音符，我们就用数字标出各拍，而用 + 号标出数字之间的音符。音乐人把这个符号读作“and”（英文“和”的意思，念作“安得”）。*
 
 ![八分音符数拍演示。](images/CountingEighthNotes-300x101.jpeg)
+
+```alphatex
+\tempo 80
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4 \beaming 8 4 4
+:8 F5{txt "1" beam up} F5{txt "+" beam up} F5{txt "2" beam up} F5{txt "+" beam up} F5{txt "3" beam up} F5{txt "+" beam up} F5{txt "4" beam up} F5{txt "+" beam up}
+```
 
 当乐谱里出现十六分音符时，我们用数字标出各拍，仍然用 + 标出八分音符的位置。我们还必须标出八分音符之间的那些音。为此，音乐人在数字后面紧跟字母“e”，在这一拍的最后用字母“a”，读作“ah”。把十六分音符大声数出来，听起来就是“one ee and ah, two ee and ah”（即“1 e + a, 2 e + a”，数字照英文读，e 念作“伊”，+ 念作“安得”，a 念作“啊”），依此类推。
 
 ![十六分音符数拍演示。](images/CountingSixteenthNotes-300x81.jpeg)
 
+```alphatex
+\tempo 60
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:16 F5{txt "1" beam up} F5{txt "e" beam up} F5{txt "+" beam up} F5{txt "a" beam up} F5{txt "2" beam up} F5{txt "e" beam up} F5{txt "+" beam up} F5{txt "a" beam up} F5{txt "3" beam up} F5{txt "e" beam up} F5{txt "+" beam up} F5{txt "a" beam up} F5{txt "4" beam up} F5{txt "e" beam up} F5{txt "+" beam up} F5{txt "a" beam up}
+```
+
 有时候，作曲家喜欢把歌曲的节奏按三个一组来分，而不是前面讲的二二分组。因为它们三个一组，我们称之为**三连音**（TRIPLETS），数法也稍有不同。数字依然用来标出拍子，但音节变了。音乐人用*“la”数三连音的第二个音，用“li”*数这一拍的最后一个音（即“1 la li”，la 念作“拉”，li 念作“里”）。下面的例子是八分音符三连音。
 
 ![八分音符三连音数拍演示。](images/Counting8thTriplets-300x89.jpeg)
+
+```alphatex
+\tempo 70
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:8{tu 3} F5{txt "1" beam up} F5{txt "la" beam up} F5{txt "li" beam up} F5{txt "2" beam up} F5{txt "la" beam up} F5{txt "li" beam up} F5{txt "3" beam up} F5{txt "la" beam up} F5{txt "li" beam up} F5{txt "4" beam up} F5{txt "la" beam up} F5{txt "li" beam up}
+```
 
 我们可以像前面的例子那样，把这些音符再对半切分，这时就需要另一套说法来分辨这一拍里的每个音。十六分音符三连音叫作六连音（Sextuplets），因为它们六个一组。我们保留数字来标出拍子，也保留“la”和“li”，但在每两个音之间加上“ta”（念作“塔”），即“1 ta la ta li ta”。
 
 ![十六分音符三连音数拍演示。](images/Counting16Triplelts-1-1024x178.jpeg)
 
+```alphatex
+\tempo 40
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 4 4
+:16{tu 6} F5{txt "1" beam up} F5{txt "ta" beam up} F5{txt "la" beam up} F5{txt "ta" beam up} F5{txt "li" beam up} F5{txt "ta" beam up} F5{txt "2" beam up} F5{txt "ta" beam up} F5{txt "la" beam up} F5{txt "ta" beam up} F5{txt "li" beam up} F5{txt "ta" beam up} F5{txt "3" beam up} F5{txt "ta" beam up} F5{txt "la" beam up} F5{txt "ta" beam up} F5{txt "li" beam up} F5{txt "ta" beam up} F5{txt "4" beam up} F5{txt "ta" beam up} F5{txt "la" beam up} F5{txt "ta" beam up} F5{txt "li" beam up} F5{txt "ta" beam up}
+```
+
 刚开始数奇数拍子和复拍子时可能会让人发怵，尤其是速度很快的时候。不过，上面讲的规则和原理同样适用于不同的数字体系。下面的例子是一段 5/8 拍的节奏：分组是奇数，而且拍子单位是更小的音符时值。我们仍然用数字标出每一拍。不过，由于分组是奇数，5/8 拍可以有两种分法，音乐人称之为 2-3 分组或 3-2 分组。
 
 ![5/8 拍数拍演示。](images/Counting5-8-300x79.jpeg)
+
+```alphatex
+\tempo 60
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 5 8 \beaming 8 3 2
+:8 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up} | \beaming 8 2 3 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up}
+```
 
 对初学乐理的学生来说，6/8 拍尤其困难。它解释起来非常简单，但在演奏中运用起来却可能令人头疼。我们仍然用数字标出一个小节里的每一拍。问题往往出在节奏的分组上。两组三个音在音乐上可能会被感受成两个大单位，如果听众或学乐理的学生没有意识到这一点，就会被误导。在乐队或管弦乐团这样的大型合奏中演奏时，每个人都必须细分拍子，才能知道自己的声部如何融入整个团体。两个大拍与实际的 6 个单独小拍之间的这种感觉对比，可能很难把握和演奏。
 
 ![6/8 拍数拍演示。](images/Counting6-8time-300x122.jpeg)
 
+```alphatex
+\tempo 60
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 6 8 \beaming 8 3 3
+:8 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up} F5{txt "6" beam up}
+```
+
 像 7/8 这样的其他奇数拍子也可以有两种分组方式。在 7/8 拍里，我们可以按 3-4 分组，也可以按 4-3 分组。无论哪种分法，数字仍然标示着小节里的每一拍。
 
 ![7/8 拍数拍演示。](images/Counting7-8-300x64.jpeg)
+
+```alphatex
+\tempo 60
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 7 8 \beaming 8 3 4
+:8 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up} F5{txt "6" beam up} F5{txt "7" beam up} | \beaming 8 4 3 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up} F5{txt "6" beam up} F5{txt "7" beam up}
+```
 
 像下面 9/8 拍这样的复拍子也有问题。为了方便，我们可以把它们按三个一组来分，但每一拍仍然要编号。这里的问题在于三个一组的均匀分组：如果没有意识到这一点，听众或学乐理的学生可能会把三个一组的大单位当成拍子，而实际上拍子是那些小单位。12/8 拍的例子也是如此。
 
 ![9/8 拍数拍演示。](images/Counting9-8-300x92.jpeg)
 
+```alphatex
+\tempo 60
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 9 8 \beaming 8 3 3 3
+:8 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up} F5{txt "6" beam up} F5{txt "7" beam up} F5{txt "8" beam up} F5{txt "9" beam up}
+```
+
 ![12/8 拍数拍演示。](images/Counting12-8-300x69.jpeg)
+
+```alphatex
+\tempo 60
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 12 8 \beaming 8 3 3 3 3
+:8 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up} F5{txt "6" beam up} F5{txt "7" beam up} F5{txt "8" beam up} F5{txt "9" beam up} F5{txt "10" beam up} F5{txt "11" beam up} F5{txt "12" beam up}
+```
 
 细分复拍子时，我们沿用和前面一样的公式：数字标出小节里的具体拍子，表示“and”的符号（+）用来标出细分的位置，如下例所示。
 
 ![6/8 拍数拍演示。](images/Counting6-8time-1-300x122.jpeg)
+
+```alphatex
+\tempo 60
+\track "Piano" \instrument 0
+\staff {score 1} \clef neutral \ts 6 8 \beaming 8 3 3
+:8 F5{txt "1" beam up} F5{txt "2" beam up} F5{txt "3" beam up} F5{txt "4" beam up} F5{txt "5" beam up} F5{txt "6" beam up}
+```
 
 通过研究构成节奏的基本构件，以及它们如何作为一个整体来界定一段音乐，我们可以更深入地理解整个音乐。做到这一点的方法是学习“全音符分解”（The Whole Note Break Down）。下面的图表演示了各种节奏符号之间的关系，以及它们如何界定创作或阅读节奏时必须遵循的节奏规则。从全音符开始，每个符号都代表一个时间单位。这些时值之间存在数学关系，使多种节奏可以同时存在于同一个时间框架之内。
 
@@ -114,15 +226,33 @@
 
 ![单拍子。](images/SimpleMeter-1024x142.jpeg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 r | \ts 3 4 r | \ts 2 4 r | \ts 1 4 r
+```
+
 复拍子：
 
 ![复拍子。](images/CompoundMeters.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 9 8
+:1 r | \ts 7 8 r | \ts 6 8 r | \ts 5 8 r
+```
 
 当作曲家需要根据音乐需要改变时间尺度时，他们常常把单拍子和复拍子按某种模式混合在一起，这种模式是曲式中的一个较小单位，或者说是构成整部作品的一个较小部分。对刚开始学数拍子、学感受节奏的人来说，混合节拍可能非常棘手。要慢慢来，因为有时候尽管数学很简单，结果却不会像你想的那样。
 
 ## 混合节拍
 
 ![混合节拍。](images/MixedMeter-1024x135.jpeg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 9 8
+:1 r | \ts 4 4 r | \ts 6 8 r | \ts 5 4 r
+```
 
 上面的例子展示了一段在偶数拍子和奇数拍子之间来回变换的复拍子作品，它营造出一种特定的律动和感觉。作曲家可以通过对节奏转换（rhythmic modulation）运用不同的数学方式，用两种方法来改变节奏：
 

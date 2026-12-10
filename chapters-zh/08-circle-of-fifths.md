@@ -34,6 +34,24 @@
 
 ![谐波成分。](images/HarmonicContent-225x300.jpg)
 
+```mermaid
+flowchart LR
+  F(("C<br/>Fundamental Pitch"))
+  F --- P10["E"]
+  F --- P9["D"]
+  F --- P8["C"]
+  F --- P7["Bb"]
+  F --- P6["G"]
+  F --- P5["E"]
+  F --- P4["C"]
+  F --- P3["G"]
+  F --- P2["C"]
+  F --- P1["C"]
+  P6 ~~~ T["Harmonic Content Terminology:<br/>Harmonics<br/>Partials<br/>Overtones"]
+  linkStyle 0,1,2,3,4,5,6,7,8,9 stroke:#8b5cf6
+  style T fill:transparent,stroke:transparent
+```
+
 这种在所有音乐中自然存在的现象，帮助我们判断哪些和弦与某段旋律相配，反之亦然。泛音列还帮助我们判断哪些和弦可以跟在某个和弦之后或在它之前，从而在音乐中产生协和或不协和的感觉。当我们感受到不协和时，用来指称它的音乐术语是**不协和音**（DISSONANCE）。当听者能感受到音与音之间的协和时，就称为**协和音**（CONSONANCE）。协和音总是被用来宣告一个乐句的结束或一部音乐作品的完成。
 
 ## 和弦
@@ -41,6 +59,12 @@
 要深入理解复杂的和声运动，必须从音乐构成中最简单的和弦开始：**三和弦**（TRIAD）。简单地说，三和弦就是由三个音组成的和弦。下面的例子展示了三和弦在五线谱上的样子，以及我们用来称呼其组成音的名称。
 
 ![一个三和弦。](images/Triad.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+\db :1 (G4 B4 D5){txt "Root G, third B, fifth D"}
+```
 
 这个 G 大三和弦标出了学习和声运动时必须了解的三个组成部分。在之后的和声学习中，我们会使用和弦扩展音，即在五音之上再加入多个音，从而改变声音的性质。但在那之前，我们必须先打好基础。
 
@@ -56,9 +80,21 @@
 
 ![大三和弦。](images/TriadMajor.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+\db :1 (G4 B4 D5){txt "M3 (G–B) + m3 (B–D)"}
+```
+
 小三和弦
 
 ![小三和弦。](images/TriadMinor.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 (G4 Bb4 D5){txt "m3 (G–Bb) + M3 (Bb–D)"}
+```
 
 按照上面的公式，可以在任何一个音上构建三和弦。音乐学生有责任熟悉和弦构成，做到看一眼、听一下就能认出三和弦。
 
@@ -74,11 +110,23 @@ C 大调
 
 ![C 大调。](images/MajorScaleChords.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 (C4 E4 G4){txt "I Tonic"} | (D4 F4 A4){txt "ii Supertonic"} | (E4 G4 B4){txt "iii Mediant"} | (F4 A4 C5){txt "IV Subdominant"} | (G4 B4 D5){txt "V Dominant"} | (A4 C5 E5){txt "vi Submediant"} | (B4 D5 F5){txt "vii Leading Tone"} | (C5 E5 G5){txt "I repeat"}
+```
+
 音阶中的每个音作为单个的音时，用阿拉伯数字（也就是我们用英语书写时通常用的数字）来称呼；而在这些音上构建和弦时，就用罗马数字来称呼。大写罗马数字表示大三和弦，小写罗马数字表示小三和弦。有一个例外，在第七级上，我们称之为**减三和弦**（DIMINISHED），因为它在音阶中的音程位置使它必须有一个小三度和一个降低的五音，所以叫“减”。每个和弦还有一个名称，用来确定它在自然音和声中的功能。回想学习音阶时学到的：音乐就是规律，可以重复。所以值得注意的是，只要是大调音阶，图中和弦的排列就永远不变。换句话说，在大调音阶中，I、IV 和 V 永远是大三和弦，ii、iii 和 vi 是小三和弦，而第七级是我们的减三和弦，即**下主和弦**（SUB-TONIC）。
 
 A 自然小调
 
 ![A 自然小调。](images/MinorScaleChords.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+:1 (A4 C5 E5){txt "i Tonic"} | (B4 D5 F5){txt "ii Supertonic"} | (C5 E5 G5){txt "III Mediant"} | (D5 F5 A5){txt "iv Subdominant"} | (E5 G5 B5){txt "v Dominant"} | (F5 A5 C6){txt "VI Submediant"} | (G5 B5 D6){txt "VII Leading Tone"} | (A5 C6 E6){txt "i"}
+```
 
 注意，在小调音阶中，和弦的顺序是反过来的：大调音阶中是小三和弦的位置，在这里变成了大三和弦。
 
@@ -94,13 +142,40 @@ A 自然小调
 
 ![规则 1 的示范。](images/rule-1.png)
 
+```mermaid
+flowchart LR
+  I --> ii
+  I --> iii
+  I --> IV
+  I --> V
+  I --> vi
+  I --> vi2["vi"]
+```
+
 规则 2：在自然音和声体系中，V（属和声）只能进行到 I。这是最强的解决，用来标志一个段落的结束或整首歌的结束。
 
 ![规则 2 的示范。](images/rule-2.png)
 
+```mermaid
+flowchart LR
+  I ~~~ ii ~~~ iii ~~~ IV ~~~ V ~~~ vi ~~~ vii
+  V --> I
+  classDef dim fill:#ffffff,stroke:#d4d4d8,color:#a1a1aa
+  class ii,iii,IV,vi,vii dim
+```
+
 规则 3：在自然音和声体系中，IV（下属和声）和弦可以进行到 V 或 I，但 V 永远不能进行到 IV。
 
 ![规则 3 的示范。](images/rule-3.png)
+
+```mermaid
+flowchart LR
+  I ~~~ ii ~~~ iii ~~~ IV ~~~ V ~~~ vi ~~~ vii
+  IV --> I
+  IV --> V
+  classDef dim fill:#ffffff,stroke:#d4d4d8,color:#a1a1aa
+  class ii,iii,vi,vii dim
+```
 
 规则 4：下属和声是任何可以从 I 进行到 V 的和声，用来延长和声运动，并在作品中带来色彩和织体的变化。这意味着 ii（上主和弦）进行到 V，然后 V 再引向 I。
 
@@ -124,15 +199,33 @@ iii – vi – ii – V – I
 
 ![一个大七和弦。](images/Major7Chord.jpg)
 
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+\db :1 (C4 E4 G4 B4){txt "CM7 (CΔ7)"}
+```
+
 如果把七音降低半音，就得到一个带有前面讨论过的**三全音**不协和的属和声。
 
 ![带三全音不协和的属七和弦。](images/Dominant7Chord.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts 4 4
+\db :1 (C4 E4 G4 Bb4){txt "C7"}
+```
 
 这个和弦之所以被称为属和弦，是因为其中的音程排列起着“确定调性的音程”的作用。换句话说，这些音程在听觉上把听者引向作品中的一个休止或停歇点。这些和弦可以标示结构和曲式、表现戏剧性、加厚织体，甚至表现某种情绪。在自然音和声中，三全音的存在要求我们“解决”这个音程带来的紧张感。属和弦在大调和小调的音阶与和声领域中都是非常重要的和弦。目前，我们的目标是能认出它。最终，一个人必须学会在自己所从事的音乐风格的范围内运用它。
 
 在七音已降低的基础上，再把三音降低半音，就得到小七和弦。这个和弦有一种特别的色彩，使它区别于前两个例子。
 
 ![小七和弦。](images/Minor7Chord.jpg)
+
+```alphatex
+\tempo 80
+\clef G2 \ts common
+\db :1 (C4 Eb4 G4 Bb4){txt "C-7"}
+```
 
 在自然音和声中，有许多规则适用于某个特定的音或特定和弦的用法。还有许多规则决定哪些音可以与某个和弦一起使用，或可以跟在某个音或和弦之后、位于其之前。本书并不打算对自然音和声或声部进行做全面的研究；对此，学生应该去找专门讲这些主题的教材。作为初学者，我们应该讨论的是：给和弦加的音越多，要顾及的东西就越多，就像一位剧作家在大结构中安排了许多支线情节。乐音就像一个个角色，各有自己的故事线和发展轨迹。
 
