@@ -3,14 +3,15 @@
 //   chapters-v2/  the same text with figure blocks (optional)  -> content/docs/<book>/interactive
 //   chapters-zh/  the Chinese translation of chapters-v2/ (optional; serves both editions as *.zh.mdx, and the
 //                 Original drops its figure blocks so the book's figures show)
-// Also writes content/books.json (what the app's pages know about each book), copies the figures to
-// public/images/<book>/<edition>, and alphaTab's script, music font and soundfont to public/alphatab.
+// Also writes content/books.json (what the app's pages know about each book), copies each book's figures to
+// public/images/<book> (one copy, shared by both editions), and alphaTab's script, music font and soundfont to
+// public/alphatab.
 // Run: node scripts/sync-content.mjs  (also runs automatically before dev/build)
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import GithubSlugger from 'github-slugger';
-import { loadBooks, chapterFiles } from './books.mjs';
+import { BLOCK_TYPES, chapterFiles, loadBooks, stripFences } from './books.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const contentDir = join(here, '..', 'content');
@@ -20,8 +21,7 @@ const imgOut = join(here, '..', 'public', 'images');
 // Headings of a chapter (outside fenced blocks), as Fumadocs ids (github-slugger).
 function headingIds(md) {
   const slugger = new GithubSlugger();
-  return md
-    .replace(/^```[\s\S]*?^```$/gm, '')
+  return stripFences(md)
     .split('\n')
     .filter((l) => /^#{2,6} /.test(l))
     .map((l) =>
@@ -36,8 +36,11 @@ function headingIds(md) {
 }
 
 // The Original edition shows the book's figures: drop the figure blocks after figure lines.
-const withoutFigureBlocks = (md) =>
-  md.replace(/(\]\(images\/[^)]+\)[^\n]*\n)\s*\n```(?:alphatex|piano|guitar|mermaid)\n[\s\S]*?\n```\n/g, '$1');
+const FIGURE_BLOCK = new RegExp(`(\\]\\(images\\/[^)]+\\)[^\\n]*\\n)\\s*\\n\`\`\`(?:${BLOCK_TYPES.join('|')})\\n[\\s\\S]*?\\n\`\`\`\\n`, 'g');
+const withoutFigureBlocks = (md) => md.replace(FIGURE_BLOCK, '$1');
+
+// A page of one edition of a book, in a language.
+const pageUrl = (lang, book, edition, page) => `${lang === 'zh' ? '/zh' : ''}/docs/${book.slug}/${edition}/${page}`;
 
 const js = (s) => JSON.stringify(s.trim());
 
@@ -83,7 +86,6 @@ function interactive(md) {
 }
 
 function convert(md, { book, edition, lang, key, anchors, widths }) {
-  const prefix = lang === 'zh' ? '/zh' : '';
   // In Chinese, heading ids are the Chinese headings: map English anchors to them.
   const anchor = (file, hash) => {
     if (!hash || lang !== 'zh') return hash;
@@ -93,15 +95,15 @@ function convert(md, { book, edition, lang, key, anchors, widths }) {
   // Links between chapter files (02-basics.md#the-staff) -> site URLs.
   md = md.replace(/\]\((\d\d-[a-z0-9-]+)\.md(#[^)]*)?\)/g, (all, file, hash = '') => {
     const chapter = book.chapters[file];
-    return chapter ? `](${prefix}/docs/${book.slug}/${edition.slug}/${chapter.slug}${anchor(file, hash)})` : all;
+    return chapter ? `](${pageUrl(lang, book, edition.slug, chapter.slug)}${anchor(file, hash)})` : all;
   });
   // Links within the chapter (#anchor).
   if (lang === 'zh') md = md.replace(/\]\((#[^)]+)\)/g, (_, hash) => `](${anchor(key, hash)})`);
-  // Images live in public/images/<book>/<edition>. The figure's printed width (from the source file) rides along as
+  // Images live in public/images/<book>. The figure's printed width (from the source file) rides along as
   // the image title, which components/mdx/figure.tsx reads, so a small symbol stays small.
   md = md.replace(/\]\(images\/([^)\s]+)\)/g, (_, name) => {
     const w = widths[name];
-    return `](/images/${book.slug}/${edition.slug}/${name}${w ? ` "width=${w}"` : ''})`;
+    return `](/images/${book.slug}/${name}${w ? ` "width=${w}"` : ''})`;
   });
   md = interactive(md);
 
@@ -155,18 +157,16 @@ const LANGS = ['en', 'zh'];
 
 function syncBook(book) {
   const outBook = join(docsDir, book.slug);
-  const sourceDir = join(book.dir, 'chapters');
-  const sizesFile = join(sourceDir, 'images', 'sizes.json');
+  const sizesFile = join(book.images, 'sizes.json');
   const widths = existsSync(sizesFile) ? JSON.parse(readFileSync(sizesFile, 'utf8')) : {};
-  // chapters-zh/ translates the interactive text where there is one.
-  const zhSource = book.editions.at(-1).dir;
+  cpSync(book.images, join(imgOut, book.slug), { recursive: true, filter: (f) => !f.endsWith('.json') });
 
   // English heading id -> Chinese heading id, per chapter, by position (check-zh.mjs keeps them aligned).
   const anchors = {};
-  for (const file of chapterFiles(sourceDir)) {
+  for (const file of chapterFiles(book.original.dir)) {
     const zhFile = book.zhDir && join(book.zhDir, file);
     if (!zhFile || !existsSync(zhFile)) continue;
-    const en = headingIds(readFileSync(join(zhSource, file), 'utf8'));
+    const en = headingIds(readFileSync(join(book.zhSource, file), 'utf8'));
     const zh = headingIds(readFileSync(zhFile, 'utf8'));
     anchors[file.replace(/\.md$/, '')] = Object.fromEntries(en.map((id, i) => [id, zh[i] ?? id]));
   }
@@ -174,8 +174,6 @@ function syncBook(book) {
   for (const edition of book.editions) {
     const outDir = join(outBook, edition.slug);
     mkdirSync(outDir, { recursive: true });
-    const images = existsSync(join(edition.dir, 'images')) ? join(edition.dir, 'images') : join(sourceDir, 'images');
-    cpSync(images, join(imgOut, book.slug, edition.slug), { recursive: true, filter: (f) => !f.endsWith('.json') });
 
     const pages = { en: [], zh: [] };
     let zhCount = 0;
@@ -196,16 +194,16 @@ function syncBook(book) {
       const zhFile = book.zhDir && join(book.zhDir, file);
       if (zhFile && existsSync(zhFile)) {
         let zh = readFileSync(zhFile, 'utf8');
-        if (edition.slug === 'original') zh = withoutFigureBlocks(zh);
-        const zhTitle = book.zhTitle?.(h1(zh)) ?? chapter.title?.zh ?? h1(zh);
+        if (edition === book.original) zh = withoutFigureBlocks(zh);
+        const zhTitle = chapter.title?.zh ?? h1(zh);
         const zhDescription = chapter.description.zh ?? chapter.description.en;
         writeFileSync(join(outDir, `${chapter.slug}.zh.mdx`), frontmatter(zhTitle, zhDescription) + convert(zh, { ...opts, lang: 'zh' }));
         zhCount++;
       }
     }
-    const description = edition.description ?? {};
+    const { title, description = {} } = edition;
     const meta = (lang) =>
-      json({ title: edition.title[lang], description: description[lang] ?? description.en, root: true, pages: pages[lang] });
+      json({ title: title[lang], description: description[lang] ?? description.en, root: true, pages: pages[lang] });
     writeFileSync(join(outDir, 'meta.json'), meta('en'));
     writeFileSync(join(outDir, 'meta.zh.json'), meta('zh'));
     const count = pages.en.filter((p) => !p.startsWith('---')).length;
@@ -213,10 +211,9 @@ function syncBook(book) {
   }
 
   // The book's About page (its own URL, /docs/<book>) and the book's place in the sidebar.
-  const editionUrl = (lang, slug) => `${lang === 'zh' ? '/zh' : ''}/docs/${book.slug}/${slug}/${book.start}`;
   const about = (lang) =>
     (book.about?.[lang] ?? book.about?.en ?? '').replace(/\{\{(\w+)\}\}/g, (all, slug) =>
-      book.editions.some((e) => e.slug === slug) ? editionUrl(lang, slug) : all,
+      book.editions.some((e) => e.slug === slug) ? pageUrl(lang, book, slug, book.start) : all,
     );
   const aboutTitle = { en: 'About This Book', zh: '关于本书' };
   for (const lang of LANGS) {
@@ -243,7 +240,6 @@ cpSync(join(atSrc, 'soundfont', 'sonivox.sf2'), join(atOut, 'sonivox.sf2'));
 rmSync(docsDir, { recursive: true, force: true });
 mkdirSync(docsDir, { recursive: true });
 rmSync(imgOut, { recursive: true, force: true });
-rmSync(join(contentDir, 'image-sizes.json'), { force: true });
 for (const book of books) syncBook(book);
 
 writeFileSync(join(docsDir, 'meta.json'), json({ pages: books.map((b) => b.slug) }));
@@ -261,7 +257,7 @@ writeFileSync(
       license: b.license,
       source: b.source,
       start: b.start,
-      editions: b.editions.map(({ slug, title, description, features }) => ({ slug, title, description, features })),
+      editions: b.editions.map(({ slug, features }) => ({ slug, features })),
     })),
   ),
 );

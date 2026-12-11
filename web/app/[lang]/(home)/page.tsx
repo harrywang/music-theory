@@ -4,33 +4,10 @@ import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { SiteFooter } from '@/components/site-footer';
-import { siteName } from '@/lib/layout.shared';
+import { type Labels, labels } from '@/lib/labels';
 import { type Book, bookHref, books, editionHref, t } from '@/lib/books';
 
-const COPY = {
-  en: {
-    badge: 'Open textbooks',
-    intro:
-      'Open music theory textbooks, each in two editions: the book as published, and an interactive edition where the notation plays, the diagrams are redrawn and the keyboards sound. In English and Chinese.',
-    openTextbook: 'Open textbook',
-    original: 'Read the Original',
-    interactive: 'Open the Interactive Edition',
-    about: 'About this book',
-    source: 'The original',
-  },
-  zh: {
-    badge: '开放教材',
-    intro: '开放的乐理教材，每本都有两个版本：按原书呈现的原版，以及乐谱可播放、图表重绘、琴键可试听的互动版。提供英文与中文。',
-    openTextbook: '开放教材',
-    original: '阅读原版',
-    interactive: '打开互动版',
-    about: '关于本书',
-    source: '英文原书',
-  },
-};
-
-function BookCard({ book, lang }: { book: Book; lang: string }) {
-  const c = lang === 'zh' ? COPY.zh : COPY.en;
+function BookCard({ book, lang, l }: { book: Book; lang: string; l: Labels }) {
   const interactive = book.editions.find((e) => e.slug === 'interactive');
   // What the main edition offers: the Interactive one where there is one.
   const features = t((interactive ?? book.editions[0])?.features, lang) ?? [];
@@ -38,7 +15,7 @@ function BookCard({ book, lang }: { book: Book; lang: string }) {
     <article className="flex flex-col gap-6 rounded-2xl border bg-card p-6 sm:p-8">
       <div className="space-y-3">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          {c.openTextbook} · {book.license.name}
+          {l.openTextbook} · {book.license.name}
         </p>
         <h2 className="text-2xl font-semibold tracking-tight text-balance">{t(book.title, lang)}</h2>
         <p className="text-sm text-muted-foreground">{t(book.authors, lang)}</p>
@@ -58,14 +35,14 @@ function BookCard({ book, lang }: { book: Book; lang: string }) {
         <div className="flex flex-col gap-3 sm:flex-row">
           {interactive && (
             <Link href={editionHref(lang, book, 'interactive')} className={cn(buttonVariants({ size: 'lg' }), 'gap-2')}>
-              <PlayCircle className="size-4" /> {c.interactive}
+              <PlayCircle className="size-4" /> {l.openInteractive}
             </Link>
           )}
           <Link
             href={editionHref(lang, book, 'original')}
             className={cn(buttonVariants({ size: 'lg', variant: interactive ? 'outline' : 'default' }), 'gap-2')}
           >
-            <BookOpen className="size-4" /> {c.original}
+            <BookOpen className="size-4" /> {l.readOriginal}
           </Link>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
@@ -73,7 +50,7 @@ function BookCard({ book, lang }: { book: Book; lang: string }) {
             href={bookHref(lang, book)}
             className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-foreground"
           >
-            {c.about} <ArrowRight className="size-3.5" />
+            {l.aboutBook} <ArrowRight className="size-3.5" />
           </Link>
           {book.source && (
             <a
@@ -82,7 +59,7 @@ function BookCard({ book, lang }: { book: Book; lang: string }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-foreground"
             >
-              {c.source} <ExternalLink className="size-3.5" />
+              {l.bookSource} <ExternalLink className="size-3.5" />
             </a>
           )}
         </div>
@@ -93,21 +70,21 @@ function BookCard({ book, lang }: { book: Book; lang: string }) {
 
 export default async function HomePage({ params }: PageProps<'/[lang]'>) {
   const { lang } = await params;
-  const c = lang === 'zh' ? COPY.zh : COPY.en;
+  const l = labels(lang);
 
   return (
     <main className="mx-auto w-full max-w-6xl px-6 py-16 sm:py-20">
       <section className="mx-auto max-w-3xl space-y-6 text-center">
         <Badge variant="secondary" className="gap-1">
-          <Library className="size-3" /> {c.badge}
+          <Library className="size-3" /> {l.homeBadge}
         </Badge>
-        <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{siteName[lang] ?? siteName.en}</h1>
-        <p className="text-lg text-muted-foreground">{c.intro}</p>
+        <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">{l.siteName}</h1>
+        <p className="text-lg text-muted-foreground">{l.homeIntro}</p>
       </section>
 
       <section className={cn('mt-14 grid gap-6', books.length > 1 && 'lg:grid-cols-2')}>
         {books.map((b) => (
-          <BookCard key={b.slug} book={b} lang={lang} />
+          <BookCard key={b.slug} book={b} lang={lang} l={l} />
         ))}
       </section>
 

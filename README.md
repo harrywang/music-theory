@@ -109,9 +109,8 @@ Make a folder `books/<slug>/`. The slug becomes the book's URL, so keep it short
    | `start` | Slug of the chapter the edition buttons open |
    | `chapters` | `{ 'NN-name': { slug, title?, description } }` for every file. `title` and `description` are `{ en, zh }`; without a `title`, the file's H1 is used |
    | `parts` | Optional: `{ 'NN-name': { en, zh } }`, a sidebar separator before that chapter |
-   | `editions` | Optional: `{ original, interactive }`, each with a `description` for the edition switcher and `features` (`{ en: [...], zh: [...] }`). The home page card lists the Interactive edition's features, or the Original's without one |
+   | `editions` | Optional: `{ original, interactive }`, each with a `description` for the edition switcher (the Original has a default) and `features` (`{ en: [...], zh: [...] }`). The home page card lists the Interactive edition's features, or the Original's without one |
    | `about` | `{ en, zh }` Markdown for the book's About page. `{{original}}` and `{{interactive}}` become the editions' links |
-   | `zhTitle(h1)` | Optional: turns a Chinese chapter's H1 into its sidebar title |
 
    `books/practical/book.mjs` is a complete example.
 3. **`LICENSE-CONTENT`** with the book's licence, and a **`README.md`** with how the book was converted.

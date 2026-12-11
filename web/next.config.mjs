@@ -11,7 +11,6 @@ const config = {
   async redirects() {
     return ['', '/zh'].flatMap((lang) => [
       { source: `${lang}/docs`, destination: `${lang}/`, permanent: false },
-      { source: `${lang}/docs/:edition(original|interactive)`, destination: `${lang}/docs/fundamentals/:edition`, permanent: false },
       { source: `${lang}/docs/:edition(original|interactive)/:path*`, destination: `${lang}/docs/fundamentals/:edition/:path*`, permanent: false },
     ]);
   },

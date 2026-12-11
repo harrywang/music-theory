@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { labels } from '@/lib/labels';
+import { isZh } from '@/lib/i18n';
 
 // This site's source.
 export const REPO_URL = 'https://github.com/harrywang/music-theory';
@@ -21,7 +22,7 @@ export function SiteFooter({ className, lang }: { className?: string; lang?: str
         <Image src="/github.svg" alt="GitHub" width={20} height={20} className="dark:invert" />
       </a>
       <span>
-        {t.madeBy}{lang?.startsWith('zh') ? '' : ' '}
+        {t.madeBy}{isZh(lang) ? '' : ' '}
         <a
           href="https://harrywang.me/"
           target="_blank"

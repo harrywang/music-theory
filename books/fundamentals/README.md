@@ -10,8 +10,7 @@ Nikki Moran, Zack Moir and Richard Worth, 2021), served at `/docs/fundamentals`.
 | **Original** | The book as published, converted from its Word file: every chapter, video-lecture link and transcript, with the book's own figures (102). |
 | **Interactive** | 82 notation figures redrawn as scores you can play, keyboards and a guitar fretboard you can click to hear, and diagrams redrawn with Mermaid, among them the circle of fifths. |
 
-Chapter titles and descriptions are in `book.mjs`. A Chinese chapter's sidebar title comes from its H1
-("主题 1：…" becomes "1 · …").
+Chapter titles and descriptions, in both languages, are in `book.mjs`.
 
 Each section opens with a card linking its video lecture, from a line `Video: [title](url)` (Chinese `视频：`), and
 ends with its transcript under a `### Transcript of the Video` heading (Chinese `### 视频文字稿`), shown in a

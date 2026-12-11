@@ -23,7 +23,6 @@ export default {
 
   editions: {
     original: {
-      description: { en: 'The book as published, with its original figures.', zh: '按原书呈现，保留书中的原始插图。' },
       features: {
         en: ['Every chapter, video lecture link and transcript', 'The book’s own notation figures, at their printed size'],
         zh: ['全部章节、视频讲座链接与文字稿', '书中原有的乐谱插图，保持印刷尺寸'],
@@ -57,7 +56,7 @@ export default {
     },
     '01-critical-context': {
       slug: 'critical-context',
-      title: { en: '0 · Music Theory in Critical and Global Context', zh: '0 · 批判与全球视野中的乐理' },
+      title: { en: '0 · Music Theory in Critical and Global Context', zh: '0 · 批判性与全球视野下的乐理' },
       description: {
         en: 'What this book covers, what sort of theory this is, and where its ideas come from.',
         zh: '本书涵盖哪些内容、这是一种怎样的理论，以及这些观念从何而来。',
@@ -65,7 +64,7 @@ export default {
     },
     '02-notes-scales-notation': {
       slug: 'notes-scales-notation',
-      title: { en: '1 · Musical Notes, Scales and the Rudiments of Notation', zh: '1 · 音名、音阶与记谱基础' },
+      title: { en: '1 · Musical Notes, Scales and the Rudiments of Notation', zh: '1 · 音符、音阶与记谱基础知识' },
       description: {
         en: 'Naming notes, clefs and ledger lines, octaves, the major scale, rhythm, modes, triads and primary chords.',
         zh: '音名、谱号与加线、八度、大调音阶、节奏、调式、三和弦与正三和弦。',
@@ -73,7 +72,7 @@ export default {
     },
     '03-tonal-music-language': {
       slug: 'tonal-music-language',
-      title: { en: '2 · Tonal Music Language', zh: '2 · 调性音乐语言' },
+      title: { en: '2 · Tonal Music Language', zh: '2 · 调性音乐语言——概念与理论' },
       description: {
         en: 'Sharps and flats, keys and key signatures, the circle of fifths, minor scales and intervals.',
         zh: '升号与降号、调与调号、五度圈、小调音阶与音程。',
@@ -81,7 +80,7 @@ export default {
     },
     '04-time-and-rhythm': {
       slug: 'time-and-rhythm',
-      title: { en: '3 · Musical Time and Rhythm', zh: '3 · 音乐中的时间与节奏' },
+      title: { en: '3 · Musical Time and Rhythm', zh: '3 · 音乐的时间与节奏' },
       description: {
         en: 'Rhythmic duration, tuplets, ties and dots, metre, anacrusis, phrases and form.',
         zh: '时值、连音、连音线与附点、节拍、弱起、乐句与曲式。',
@@ -105,18 +104,12 @@ export default {
     },
     '07-chord-functions': {
       slug: 'chord-functions',
-      title: { en: '6 · Chord Functions in Practice', zh: '6 · 和弦功能的实践' },
+      title: { en: '6 · Chord Functions in Practice', zh: '6 · 和弦功能的实际运用' },
       description: {
         en: 'Chord inversions, cadences, chord names, common progressions and modulation.',
         zh: '和弦转位、终止式、和弦名称、常用和弦进行与转调。',
       },
     },
-  },
-
-  // A translated H1 "# 主题 1：…" gives the Chinese title "1 · …", so the sidebar matches the chapter.
-  zhTitle(h1) {
-    const m = /^主题\s*(\d+)[：:]\s*(.+)$/.exec(h1 ?? '');
-    return m ? `${m[1]} · ${m[2].trim()}` : undefined;
   },
 
   // The book's About page (/docs/<book>), in Markdown. {{original}} and {{interactive}} are the editions' URLs.

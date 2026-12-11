@@ -6,27 +6,21 @@
 //  - no long run of untranslated English prose.
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { loadBooks, chapterFiles } from './books.mjs';
+import { BLOCK_TYPES, chapterTargets, stripFences as strip } from './books.mjs';
 
 const filter = process.argv[2] ?? '';
 
-const strip = (md) => md.replace(/^```[\s\S]*?^```$/gm, '');
 const headings = (md) => [...strip(md).matchAll(/^(#{1,6}) /gm)].map((m) => m[1].length);
-const blocks = (md) => [...md.matchAll(/^```(alphatex|piano|guitar|mermaid)\n[\s\S]*?^```$/gm)].map((m) => m[0]);
+const BLOCK = new RegExp(`^\`\`\`(${BLOCK_TYPES.join('|')})\n[\\s\\S]*?^\`\`\`$`, 'gm');
+const blocks = (md) => [...md.matchAll(BLOCK)].map((m) => m[0]);
 const images = (md) => [...md.matchAll(/\]\((images\/[^)]+)\)/g)].map((m) => m[1]);
 const videos = (md) => [...md.matchAll(/\]\((https:\/\/media\.ed\.ac\.uk[^)]+)\)/g)].map((m) => m[1]);
 const stamps = (md) => [...md.matchAll(/\*\*\\\[(\d+:\d+)\\\]\*\*/g)].map((m) => m[1]);
 
 let bad = 0;
 let done = 0;
-const targets = [];
-for (const book of await loadBooks()) {
-  if (!book.zhDir) continue;
-  const en = book.editions.at(-1).dir;
-  for (const f of chapterFiles(en)) if (`${book.slug}/${f}`.includes(filter)) targets.push({ en, zh: book.zhDir, f, name: `${book.slug}/${f}` });
-}
-
-for (const { en, zh, f: file, name: f } of targets) {
+for (const { book, dir: en, file, name: f } of await chapterTargets(filter, (book) => book.zhDir && book.zhSource)) {
+  const zh = book.zhDir;
   if (!existsSync(join(zh, file))) {
     console.log(`… ${f}: not translated yet`);
     continue;

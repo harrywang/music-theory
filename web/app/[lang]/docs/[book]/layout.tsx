@@ -24,14 +24,13 @@ export default async function Layout({ params, children }: LayoutProps<'/[lang]/
   const { lang, book: slug } = await params;
   const book = getBook(slug);
   if (!book) notFound();
-  const base = bookHref(lang, book);
-  const inBook = (n: PageTree.Node): boolean =>
-    n.type === 'page'
-      ? n.url === base || n.url.startsWith(`${base}/`)
-      : n.type === 'folder' && ((!!n.index && inBook(n.index)) || n.children.some(inBook));
+  // The book's folder is the one holding its About page (listed in its meta.json, so a child, not the folder's index).
+  const about = bookHref(lang, book);
   const folder = source
     .getPageTree(lang)
-    .children.find((n): n is PageTree.Folder => n.type === 'folder' && inBook(n));
+    .children.find(
+      (n): n is PageTree.Folder => n.type === 'folder' && n.children.some((c) => c.type === 'page' && c.url === about),
+    );
   if (!folder) notFound();
   const tree: PageTree.Root = { $id: folder.$id, name: folder.name, children: folder.children };
   return (

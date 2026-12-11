@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as at from '@coderline/alphatab';
-import { loadBooks, chapterFiles } from './books.mjs';
+import { BLOCK_FENCE, FIGURE_LINE, chapterTargets } from './books.mjs';
 
 const HEADER = '\\track "Piano" \\instrument 0\n\\staff {score}\n';
 const header = (tex) => (/\\track\b/.test(tex) ? '' : HEADER);
@@ -27,24 +27,17 @@ const filter = args.find((a) => !a.startsWith('--')) ?? '';
 let ok = 0;
 let bad = 0;
 
-const targets = [];
-for (const book of await loadBooks()) {
-  const v2 = book.editions.find((e) => e.slug === 'interactive');
-  if (!v2) continue;
-  for (const f of chapterFiles(v2.dir)) if (`${book.slug}/${f}`.includes(filter)) targets.push([v2.dir, f, `${book.slug}/${f}`]);
-}
-
-for (const [dir, f, file] of targets) {
+for (const { dir, file: f, name: file } of await chapterTargets(filter, (book) => book.interactive?.dir)) {
   const lines = readFileSync(join(dir, f), 'utf8').split('\n');
   for (let i = 0; i < lines.length; i++) {
-    const m = /^```(alphatex|piano|guitar|mermaid)\s*$/.exec(lines[i]);
+    const m = BLOCK_FENCE.exec(lines[i]);
     if (!m) continue;
     let j = i + 1;
     while (j < lines.length && lines[j] !== '```') j++;
     const body = lines.slice(i + 1, j).join('\n');
     let k = i - 1;
     while (k >= 0 && !lines[k].trim()) k--;
-    const fig = /^!\[[^\]]*\]\(images\/([^)]+)\)(?:\s*\*[^\n]*\*)?\s*$/.exec(lines[k] ?? ''); // may carry an italic caption
+    const fig = FIGURE_LINE.exec(lines[k] ?? '');
     const where = `${file}:${i + 1}${fig ? ` (${fig[1]})` : ''}`;
     const fail = (msg) => {
       bad++;

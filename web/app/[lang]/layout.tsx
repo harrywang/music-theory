@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { Geist, JetBrains_Mono } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { i18n } from '@/lib/i18n';
-import { siteName, translations } from '@/lib/layout.shared';
+import { translations } from '@/lib/layout.shared';
+import { labels } from '@/lib/labels';
 import '../global.css';
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
@@ -17,7 +18,7 @@ const descriptions: Record<string, string> = {
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
   const { lang } = await params;
-  const name = siteName[lang] ?? siteName.en;
+  const name = labels(lang).siteName;
   return {
     title: { default: name, template: `%s · ${name}` },
     description: descriptions[lang] ?? descriptions.en,

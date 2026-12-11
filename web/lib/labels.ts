@@ -1,4 +1,6 @@
-// Interface text for the site's own components, in each language. Fumadocs' own UI (search, theme
+import { isZh } from './i18n';
+
+// Interface text for the site's own pages and components, in each language. Fumadocs' own UI (search, theme
 // switcher, table of contents) is translated by its language presets in lib/layout.shared.tsx.
 const EN = {
   videoLecture: 'Video lecture',
@@ -25,6 +27,16 @@ const EN = {
   fret: 'fret',
   madeBy: 'Made by',
   viewSource: 'View source on GitHub',
+  siteName: 'Music Theory Library',
+  allBooks: 'All Books',
+  homeBadge: 'Open textbooks',
+  homeIntro:
+    'Open music theory textbooks, each in two editions: the book as published, and an interactive edition where the notation plays, the diagrams are redrawn and the keyboards sound. In English and Chinese.',
+  openTextbook: 'Open textbook',
+  readOriginal: 'Read the Original',
+  openInteractive: 'Open the Interactive Edition',
+  aboutBook: 'About this book',
+  bookSource: 'The original',
 };
 
 const ZH: typeof EN = {
@@ -52,10 +64,19 @@ const ZH: typeof EN = {
   fret: '品',
   madeBy: '制作：',
   viewSource: '在 GitHub 上查看源代码',
+  siteName: '乐理文库',
+  allBooks: '全部书籍',
+  homeBadge: '开放教材',
+  homeIntro: '开放的乐理教材，每本都有两个版本：按原书呈现的原版，以及乐谱可播放、图表重绘、琴键可试听的互动版。提供英文与中文。',
+  openTextbook: '开放教材',
+  readOriginal: '阅读原版',
+  openInteractive: '打开互动版',
+  aboutBook: '关于本书',
+  bookSource: '英文原书',
 };
 
 export type Labels = typeof EN;
 
 export function labels(lang?: string): Labels {
-  return lang?.startsWith('zh') ? ZH : EN;
+  return isZh(lang) ? ZH : EN;
 }

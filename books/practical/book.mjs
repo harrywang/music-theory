@@ -22,7 +22,6 @@ export default {
 
   editions: {
     original: {
-      description: { en: 'The book as published, with its original figures.', zh: '按原书呈现，保留书中的原始插图。' },
       features: {
         en: ['Every section, in the book’s order', 'The book’s own figures, at their printed size'],
         zh: ['全部章节，按原书顺序', '书中原有的插图，保持印刷尺寸'],
