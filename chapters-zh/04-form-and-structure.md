@@ -86,13 +86,13 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  INT["Introduction"] --- A["THEME A = Tonic Key"] --- B["THEME B = Contrasting Key (V)"] --- END[" "]
+  INT["Introduction"] --- A["THEME A = Tonic Key"] --- B["THEME B = Contrasting Key (V)"]
   classDef tonic fill:#ffffff,stroke:#18181b,color:#1d6fb8
   classDef contrast fill:#ffffff,stroke:#18181b,color:#dc2626
   classDef plain fill:#ffffff,stroke:#18181b,color:#18181b
   class A tonic
   class B contrast
-  class INT,END plain
+  class INT plain
 ```
 
 随着这种曲式的使用和发展，作曲家开始想办法把它拉长，通常是在乐句末尾做些小改动，这些改动一般称为“连接材料”，为听者进入下一段做好准备。

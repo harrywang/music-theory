@@ -86,13 +86,13 @@ An introduction in sonata allegro form is slower in tempo than the exposition st
 
 ```mermaid
 flowchart LR
-  INT["Introduction"] --- A["THEME A = Tonic Key"] --- B["THEME B = Contrasting Key (V)"] --- END[" "]
+  INT["Introduction"] --- A["THEME A = Tonic Key"] --- B["THEME B = Contrasting Key (V)"]
   classDef tonic fill:#ffffff,stroke:#18181b,color:#1d6fb8
   classDef contrast fill:#ffffff,stroke:#18181b,color:#dc2626
   classDef plain fill:#ffffff,stroke:#18181b,color:#18181b
   class A tonic
   class B contrast
-  class INT,END plain
+  class INT plain
 ```
 
 As this form is used and developed composers began to find ways to elongate it with minor changes at the end of phrases usually referred to as “connective material” that prepares the listener for the next section.
