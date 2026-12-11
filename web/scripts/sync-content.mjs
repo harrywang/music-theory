@@ -109,8 +109,8 @@ const BOOKS = [
     slug: 'interactive',
     title: ['Interactive Edition', '互动版'],
     description: [
-      'The same book with playable notation (MIDI) and clickable keyboards.',
-      '同一本书，乐谱可播放（MIDI），琴键与指板可点击试听。',
+      'The same book with playable notation (MIDI), redrawn diagrams and a clickable keyboard.',
+      '同一本书，乐谱可播放（MIDI），图表重绘，琴键可点击试听。',
     ],
   },
 ];
@@ -258,8 +258,8 @@ Collier Library, University of North Alabama, 2022), converted from the book's E
 
 - **[Original](/docs/original/introduction)**: the book as published, with its original figures.
 - **[Interactive Edition](/docs/interactive/introduction)**: the same text, with the notation figures redrawn
-  as playable scores (play, loop, tempo, metronome, MIDI download) and the keyboard figures drawn as keyboards
-  you can click to hear. Figures that aren't notation keep the book's image.
+  as playable scores (play, loop, tempo, metronome, MIDI download), the diagrams (the circle of fifths, sonata
+  form, the whole-note breakdown) redrawn with Mermaid, and the keyboard drawn as one you can click to hear.
 
 ## License
 
@@ -282,7 +282,7 @@ description: 《实用乐理入门》的两个版本，基于同一份文本。
 
 - **[原版](/zh/docs/original/introduction)**：按原书呈现，保留书中的原始插图。
 - **[互动版](/zh/docs/interactive/introduction)**：同样的文字，书中的五线谱插图重绘为可播放的乐谱（播放、循环、速度、
-  节拍器、下载 MIDI），琴键插图重绘为可点击试听的键盘。不是乐谱的插图保留原书图片。
+  节拍器、下载 MIDI），图表（五度圈、奏鸣曲式、全音符分解等）用 Mermaid 重绘，琴键插图重绘为可点击试听的键盘。
 
 ## 许可协议
 
