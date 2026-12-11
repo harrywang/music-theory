@@ -105,11 +105,11 @@ Make a folder `books/<slug>/`. The slug becomes the book's URL, so keep it short
    | `title`, `short` | Full and short title, `{ en, zh }`. The short one heads the sidebar |
    | `authors`, `intro` | `{ en, zh }`, for the home page card |
    | `license` | `{ name, url }`, e.g. `{ name: 'CC BY 4.0', url: '…' }`, shown on the card and in the nav |
-   | `source` | `{ url }` of the original |
+   | `source` | `{ url }` of the original, linked from the home page card |
    | `start` | Slug of the chapter the edition buttons open |
    | `chapters` | `{ 'NN-name': { slug, title?, description } }` for every file. `title` and `description` are `{ en, zh }`; without a `title`, the file's H1 is used |
    | `parts` | Optional: `{ 'NN-name': { en, zh } }`, a sidebar separator before that chapter |
-   | `editions` | Optional: `{ original, interactive }`, each with a `description` for the edition switcher and `features` for the home page card (`{ en: [...], zh: [...] }`) |
+   | `editions` | Optional: `{ original, interactive }`, each with a `description` for the edition switcher and `features` (`{ en: [...], zh: [...] }`). The home page card lists the Interactive edition's features, or the Original's without one |
    | `about` | `{ en, zh }` Markdown for the book's About page. `{{original}}` and `{{interactive}}` become the editions' links |
    | `zhTitle(h1)` | Optional: turns a Chinese chapter's H1 into its sidebar title |
 

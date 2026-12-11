@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Check, Library, PlayCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ExternalLink, Library, PlayCircle } from 'lucide-react';
 import { buttonVariants } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -16,6 +16,7 @@ const COPY = {
     original: 'Read the Original',
     interactive: 'Open the Interactive Edition',
     about: 'About this book',
+    source: 'The original',
   },
   zh: {
     badge: '开放教材',
@@ -24,13 +25,15 @@ const COPY = {
     original: '阅读原版',
     interactive: '打开互动版',
     about: '关于本书',
+    source: '英文原书',
   },
 };
 
 function BookCard({ book, lang }: { book: Book; lang: string }) {
   const c = lang === 'zh' ? COPY.zh : COPY.en;
   const interactive = book.editions.find((e) => e.slug === 'interactive');
-  const features = t(interactive?.features, lang) ?? [];
+  // What the main edition offers: the Interactive one where there is one.
+  const features = t((interactive ?? book.editions[0])?.features, lang) ?? [];
   return (
     <article className="flex flex-col gap-6 rounded-2xl border bg-card p-6 sm:p-8">
       <div className="space-y-3">
@@ -65,12 +68,24 @@ function BookCard({ book, lang }: { book: Book; lang: string }) {
             <BookOpen className="size-4" /> {c.original}
           </Link>
         </div>
-        <Link
-          href={bookHref(lang, book)}
-          className="inline-flex items-center gap-1 self-start text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
-        >
-          {c.about} <ArrowRight className="size-3.5" />
-        </Link>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+          <Link
+            href={bookHref(lang, book)}
+            className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-foreground"
+          >
+            {c.about} <ArrowRight className="size-3.5" />
+          </Link>
+          {book.source && (
+            <a
+              href={book.source.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-foreground"
+            >
+              {c.source} <ExternalLink className="size-3.5" />
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
