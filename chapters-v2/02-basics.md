@@ -50,6 +50,17 @@ Many EQs can control multiple BANDS, a word we use to refer to a specific freque
 
 ![A "3-band" EQ.](images/RangeEQ.jpg)*RANGE—————————————————————————————–\]*
 
+```mermaid
+flowchart LR
+  B["BASS<br/>(bass clef)"] --> M["MID"] --> T["TREBLE<br/>(treble clef)"]
+  classDef bass fill:#7aa7e6,stroke:#3b6fb6,color:#ffffff
+  classDef mid fill:#3fae6a,stroke:#23804a,color:#ffffff
+  classDef treble fill:#f5e56b,stroke:#c9b52c,color:#1f2937
+  class B bass
+  class M mid
+  class T treble
+```
+
 Besides the clues that clefs give us to decipher their meaning, they are also named after the part of the musical spectrum in which they operate. For instance, the TREBLE clef will be used with instruments that play extremely high notes like trumpets and flutes. The BASS clef will be used for instruments that play low notes like tubas and upright basses.
 
 ## Grand Staff

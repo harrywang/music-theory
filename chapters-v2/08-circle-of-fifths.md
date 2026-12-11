@@ -10,6 +10,35 @@ Composers build harmonic progressions based on the relationships displayed in th
 
 ![The Circle of Fifths.](images/circle-of-fifths.png)
 
+```mermaid
+---
+config:
+  radar:
+    width: 520
+    height: 520
+    marginTop: 70
+    marginBottom: 70
+    marginLeft: 110
+    marginRight: 110
+    axisLabelFactor: 1.15
+    curveTension: 0
+  themeVariables:
+    radar:
+      curveOpacity: 0.06
+      curveStrokeWidth: 1
+      axisColor: "#a1a1aa"
+      axisStrokeWidth: 0.5
+---
+radar-beta
+  axis C["C · a (no ♯/♭)"], G["G · e (1♯)"], D["D · b (2♯)"], A["A · f♯ (3♯)"], E["E · c♯ (4♯)"], B["B · g♯ (5♯)"], Gb["G♭/F♯ · e♭/d♯ (6♭/6♯)"], Db["D♭ · b♭ (5♭)"], Ab["A♭ · f (4♭)"], Eb["E♭ · c (3♭)"], Bb["B♭ · g (2♭)"], F["F · d (1♭)"]
+  curve keys["Major · minor (key signature)"]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+  max 1
+  min 0
+  ticks 1
+  graticule circle
+  showLegend false
+```
+
 ## Enharmonic Tones
 
 Enharmonic tones play an important role in the composition and communication of music as a language. Just as the English language has grammar, syntax, and style, so does the language of music. Enharmonic tones provide the necessary flexibility in constructing melody and harmony needed to communicate a musical phrase to the listener. Building scales and constructing chords have rules that demand multiple labels for the same note depending on how and when it is used within a key area. G-flat and F-sharp geographically on the keyboard are the exact same pitch; however, there are no G-flats in F-sharp Major or Minor because we must abide by the original rule of scale construction. Using alphabetical order, we must have each note represented for the completion of a scale. Therefore, there must be F#-G#-A#, etc., and no G-flats, they cannot exist within this usage.

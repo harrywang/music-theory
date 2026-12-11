@@ -8,7 +8,7 @@ Simplified Chinese:
 | Edition | What it is |
 |---|---|
 | **Original** | The book as published, converted from its EPUB: every section, with the book's own figures. |
-| **Interactive** | The same text with the music brought to life: 96 notation figures redrawn as scores you can play, loop, slow down and download as MIDI, a keyboard you can click to hear, and 8 diagrams redrawn with Mermaid. |
+| **Interactive** | The same text with the music brought to life: 96 notation figures redrawn as scores you can play, loop, slow down and download as MIDI, a keyboard you can click to hear, and 12 diagrams redrawn with Mermaid (among them the circle of fifths, the whole-note breakdown and the sonata-form sections). |
 
 The book teaches music theory the way you learn a language. It covers how music is written and read, intervals,
 form, scales and modes, the circle of fifths and harmony, rhythm, and how to practice and perform. It is written for
@@ -88,9 +88,9 @@ version. The figure line stays in the Markdown as a reference to the original, w
 Run `pnpm check:scores` after editing (`-- --notes` prints each score bar by bar, to compare with the figure), then
 `pnpm copy:blocks` to put the same blocks in the Chinese chapters.
 
-Figures left without a block keep the book's image in both editions: empty staves and lone symbols, the EQ graphic,
-the circle of fifths, the whole-note tree and the time-signature diagram, and one figure combining two
-articulations that alphaTab can't draw on one note.
+Figures left without a block keep the book's image in both editions: the cover, empty staves and lone accidental
+symbols, and one figure combining two articulations that alphaTab can't draw on one note. The circle of fifths is a
+Mermaid radar chart: its twelve axes put the keys around a circle in the book's order.
 
 **Errors in the book's figures** are redrawn as printed: the Retrograde and Inversion labels swapped in the
 composition-techniques figure, "vi" twice in the Rule 1 diagram, a missing ♯ on "iv°7" in the blues substitution

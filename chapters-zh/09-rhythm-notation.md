@@ -208,6 +208,18 @@
 
 ![全音符分解。](images/whole-note-breakdown.png)
 
+```mermaid
+flowchart TD
+  W["1 whole note<br/>4 counts"] -- "split in two" --> H["2 half notes<br/>2 counts each"]
+  H -- "split in two" --> Q["4 quarter notes<br/>1 count each"]
+  Q -- "split in two" --> E["8 eighth notes<br/>½ a count each"]
+  E -- "split in two" --> S["16 sixteenth notes<br/>¼ a count each"]
+  linkStyle 0 stroke:#dc2626,stroke-width:2px
+  linkStyle 1 stroke:#eab308,stroke-width:2px
+  linkStyle 2 stroke:#18181b,stroke-width:2px
+  linkStyle 3 stroke:#16a34a,stroke-width:2px
+```
+
 ## 节拍与拍号
 
 上面的图表展示了我们用来表示希望某个音符演奏多长时间（时值）的符号。读谱最重要的工具之一，就是理解拍号是如何运作的。我们的数字表示法来自一种数学：从全音符开始，把一切都对半切分，直到得到非常小的时间块。全音符有 4 拍，把它分开得到 ½（二分之一），再分得到 ¼（四分之一），再分得到 ⅛（八分之一），再分得到 1/16（十六分之一）。然后，我们用这些基于简单分数运算的分组，来界定大段的音乐。
@@ -217,6 +229,19 @@
 普通拍子
 
 ![普通拍子演示。](images/common-time.png)
+
+```mermaid
+flowchart LR
+  subgraph TS["4/4 time signature"]
+    direction TB
+    TOP["4 (top number)"]
+    BOT["4 (bottom number)"]
+  end
+  TOP --> A["How Many Beats Per Measure"]
+  BOT --> B["Which Note Gets the Beat"]
+  linkStyle 0 stroke:#3b6fb6,stroke-width:2px
+  linkStyle 1 stroke:#dc2626,stroke-width:2px
+```
 
 我们借助全音符分解图来理解拍号下方数字的含义。因为拍号下方是 4，所以四分音符是拍子单位。如果下方是 8，那么八分音符就是每小节的拍子单位。我们可以按照简单的数学公式混合搭配各种节拍，创造出复杂多样的律动型，以更高效、更清晰的方式帮助界定一首作品。
 

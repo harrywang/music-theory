@@ -208,6 +208,18 @@ By studying the building blocks of creating rhythms and how they work as a unit 
 
 ![Whole Note Breakdown.](images/whole-note-breakdown.png)
 
+```mermaid
+flowchart TD
+  W["1 whole note<br/>4 counts"] -- "split in two" --> H["2 half notes<br/>2 counts each"]
+  H -- "split in two" --> Q["4 quarter notes<br/>1 count each"]
+  Q -- "split in two" --> E["8 eighth notes<br/>½ a count each"]
+  E -- "split in two" --> S["16 sixteenth notes<br/>¼ a count each"]
+  linkStyle 0 stroke:#dc2626,stroke-width:2px
+  linkStyle 1 stroke:#eab308,stroke-width:2px
+  linkStyle 2 stroke:#18181b,stroke-width:2px
+  linkStyle 3 stroke:#16a34a,stroke-width:2px
+```
+
 ## Meter and Time Signatures
 
 The previous graph shows the symbols we use to denote amounts of time (durations) we desire a specific note to be performed. One of the most important tools in reading music is understanding how time signatures work. We get our numeric representation from the math that exists from slicing everything in half until we have very small chunks of time starting with the Whole Note.  It has 4 counts that we divide to get  ½ (one half), divide this to get ¼ (one quarter), divide this to get ⅛ (one eighth), and divide this to get 1/16 (one-sixteenth). We then use these groupings based on simple fractional math to define large areas of music.
@@ -217,6 +229,19 @@ The most common meter used in popular music production is referred to as *COMMON
 Common Time
 
 ![Demonstration of common time.](images/common-time.png)
+
+```mermaid
+flowchart LR
+  subgraph TS["4/4 time signature"]
+    direction TB
+    TOP["4 (top number)"]
+    BOT["4 (bottom number)"]
+  end
+  TOP --> A["How Many Beats Per Measure"]
+  BOT --> B["Which Note Gets the Beat"]
+  linkStyle 0 stroke:#3b6fb6,stroke-width:2px
+  linkStyle 1 stroke:#dc2626,stroke-width:2px
+```
 
 We use the Whole Note Breakdown chart to give meaning to the bottom number. Because there is a 4 on the bottom of the time signature, the Quarter Note is the unit of beat. If an 8 resides there then the Eighth Note is the unit of beat per measure. We can mix and match our meters based on simple mathematical formulas to create complex and diverse groove patterns that help to define the composition in a more efficient, clear format.
 

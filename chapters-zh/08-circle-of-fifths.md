@@ -10,6 +10,35 @@
 
 ![五度圈。](images/circle-of-fifths.png)
 
+```mermaid
+---
+config:
+  radar:
+    width: 520
+    height: 520
+    marginTop: 70
+    marginBottom: 70
+    marginLeft: 110
+    marginRight: 110
+    axisLabelFactor: 1.15
+    curveTension: 0
+  themeVariables:
+    radar:
+      curveOpacity: 0.06
+      curveStrokeWidth: 1
+      axisColor: "#a1a1aa"
+      axisStrokeWidth: 0.5
+---
+radar-beta
+  axis C["C · a (no ♯/♭)"], G["G · e (1♯)"], D["D · b (2♯)"], A["A · f♯ (3♯)"], E["E · c♯ (4♯)"], B["B · g♯ (5♯)"], Gb["G♭/F♯ · e♭/d♯ (6♭/6♯)"], Db["D♭ · b♭ (5♭)"], Ab["A♭ · f (4♭)"], Eb["E♭ · c (3♭)"], Bb["B♭ · g (2♭)"], F["F · d (1♭)"]
+  curve keys["Major · minor (key signature)"]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+  max 1
+  min 0
+  ticks 1
+  graticule circle
+  showLegend false
+```
+
 ## 等音
 
 等音在作曲以及把音乐当作一门语言来交流时起着重要作用。正如英语有语法、句法和文体，音乐这门语言也一样。等音为构建旋律与和声提供了必要的灵活性，让我们能够把一个乐句传达给听众。构建音阶和和弦都有规则，这些规则要求同一个音根据它在调区中的用法和使用时机而有不同的名称。G♭ 和 F♯ 在键盘上的位置完全相同，是同一个音高；然而，F♯ 大调或小调里没有 G♭，因为我们必须遵守音阶构成的基本规则。按照字母顺序，一个完整的音阶中每个字母都必须出现。因此，必须是 F#-G#-A# 等等，而不能有 G♭，在这种用法中它们不能存在。

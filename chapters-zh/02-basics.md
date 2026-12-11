@@ -50,6 +50,17 @@
 
 ![一个“三频段”EQ。](images/RangeEQ.jpg)*音域（RANGE）—————————————————————————————–\]*
 
+```mermaid
+flowchart LR
+  B["BASS<br/>(bass clef)"] --> M["MID"] --> T["TREBLE<br/>(treble clef)"]
+  classDef bass fill:#7aa7e6,stroke:#3b6fb6,color:#ffffff
+  classDef mid fill:#3fae6a,stroke:#23804a,color:#ffffff
+  classDef treble fill:#f5e56b,stroke:#c9b52c,color:#1f2937
+  class B bass
+  class M mid
+  class T treble
+```
+
 除了谱号本身为我们提供的解读线索之外，谱号还以它们所处的音乐频谱区域来命名。例如，**高音**谱号用于演奏极高音的乐器，比如小号和长笛。**低音**谱号用于演奏低音的乐器，比如大号和低音提琴。
 
 ## 大谱表
