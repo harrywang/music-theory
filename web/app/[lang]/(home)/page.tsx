@@ -58,6 +58,7 @@ const COPY: Record<string, Copy> = {
         features: [
           '82 notation figures redrawn as scores you can play',
           'Loop, slow down, add a metronome, download MIDI',
+          'Diagrams redrawn, including the circle of fifths',
           'Keyboards you can click to hear each note',
         ],
         cta: 'Open the interactive edition',
@@ -88,7 +89,7 @@ const COPY: Record<string, Copy> = {
         label: '版本二',
         title: '互动版',
         blurb: '同样的内容，让音乐“动”起来。',
-        features: ['82 幅乐谱插图重绘为可播放的乐谱', '循环、放慢、加节拍器，或下载 MIDI', '琴键与吉他指板可点击试听每个音'],
+        features: ['82 幅乐谱插图重绘为可播放的乐谱', '循环、放慢、加节拍器，或下载 MIDI', '图表重绘，包括五度圈', '琴键与吉他指板可点击试听每个音'],
         cta: '打开互动版',
         primary: true,
       },

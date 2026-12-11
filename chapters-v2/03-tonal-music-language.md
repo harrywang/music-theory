@@ -102,6 +102,35 @@ We talk about the circle of fifths in the video. It is helpful to have a more de
 
 ![Figure: Circle of fifths](images/image46.png)
 
+```mermaid
+---
+config:
+  radar:
+    width: 520
+    height: 520
+    marginTop: 70
+    marginBottom: 70
+    marginLeft: 120
+    marginRight: 120
+    axisLabelFactor: 1.15
+    curveTension: 0
+  themeVariables:
+    radar:
+      curveOpacity: 0.06
+      curveStrokeWidth: 1
+      axisColor: "#a1a1aa"
+      axisStrokeWidth: 0.5
+---
+radar-beta
+  axis C["C · a (no ♯/♭)"], G["G · e (1♯)"], D["D · b (2♯)"], A["A · f♯ (3♯)"], E["E · c♯ (4♯)"], B["B/C♭ · g♯ (5♯/7♭)"], Fs["F♯/G♭ · e♭/d♯ (6♯/6♭)"], Db["D♭/C♯ · b♭/a♯ (5♭/7♯)"], Ab["A♭ · f (4♭)"], Eb["E♭ · c (3♭)"], Bb["B♭ · g (2♭)"], F["F · d (1♭)"]
+  curve keys["Major · minor (key signature)"]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+  max 1
+  min 0
+  ticks 1
+  graticule circle
+  showLegend false
+```
+
 The circle of fifths is a really valuable tool and a handy way to visualise many of the things that we have been talking about in this lecture, and those that follow. Let’s highlight a few useful things at this point that will help you with key signatures, and which will also be useful for thinking about scales and harmonic progressions later in the course.
 
 #### The order of sharps and flats

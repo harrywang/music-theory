@@ -102,6 +102,35 @@ C4 C5 book
 
 ![图：五度圈](images/image46.png)
 
+```mermaid
+---
+config:
+  radar:
+    width: 520
+    height: 520
+    marginTop: 70
+    marginBottom: 70
+    marginLeft: 120
+    marginRight: 120
+    axisLabelFactor: 1.15
+    curveTension: 0
+  themeVariables:
+    radar:
+      curveOpacity: 0.06
+      curveStrokeWidth: 1
+      axisColor: "#a1a1aa"
+      axisStrokeWidth: 0.5
+---
+radar-beta
+  axis C["C · a (no ♯/♭)"], G["G · e (1♯)"], D["D · b (2♯)"], A["A · f♯ (3♯)"], E["E · c♯ (4♯)"], B["B/C♭ · g♯ (5♯/7♭)"], Fs["F♯/G♭ · e♭/d♯ (6♯/6♭)"], Db["D♭/C♯ · b♭/a♯ (5♭/7♯)"], Ab["A♭ · f (4♭)"], Eb["E♭ · c (3♭)"], Bb["B♭ · g (2♭)"], F["F · d (1♭)"]
+  curve keys["Major · minor (key signature)"]{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+  max 1
+  min 0
+  ticks 1
+  graticule circle
+  showLegend false
+```
+
 五度圈是一个非常有价值的工具，也是一种便捷的方式，可以把我们在这一讲以及后续各讲中谈到的许多内容直观地呈现出来。现在我们先强调几点有用的东西，它们能帮助你掌握调号，在课程后面思考音阶与和声进行时也会派上用场。
 
 #### 升号与降号的顺序
