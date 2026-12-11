@@ -1,5 +1,5 @@
 {
-  "name": "fundamentals-of-music-theory",
+  "name": "music-theory-library",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,7 +12,8 @@
     "types:check": "next typegen && tsc --noEmit",
     "lint": "eslint",
     "check:scores": "node scripts/check-scores.mjs",
-    "check:zh": "node scripts/check-zh.mjs"
+    "check:zh": "node scripts/check-zh.mjs",
+    "copy:blocks": "node scripts/copy-blocks.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -40,6 +41,7 @@
     "@typescript/native": "npm:typescript@^7.0.2",
     "eslint": "^9.39.4",
     "eslint-config-next": "16.4.6",
+    "github-slugger": "2.0.0",
     "postcss": "^8.5.32",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2"

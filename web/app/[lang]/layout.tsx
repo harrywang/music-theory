@@ -11,8 +11,8 @@ const geist = Geist({ subsets: ['latin'], variable: '--font-sans' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 const descriptions: Record<string, string> = {
-  en: 'Fundamentals of Music Theory, the University of Edinburgh open textbook: notes, scales, keys, intervals, rhythm, chords and cadences, with video lectures and transcripts.',
-  zh: '《乐理基础》（Fundamentals of Music Theory）：爱丁堡大学开放教材的中文版，涵盖音名、音阶、调、音程、节奏、和弦与终止式，附视频讲座与文字稿。',
+  en: 'Open music theory textbooks in two editions, the book as published and an interactive one with playable notation: Fundamentals of Music Theory (University of Edinburgh) and A Practical Approach to Understanding Music Theory (Charles Brooks). In English and Chinese.',
+  zh: '开放的乐理教材，每本都有原版与乐谱可播放的互动版：《乐理基础》（爱丁堡大学）与《实用乐理入门》（Charles Brooks），提供英文与中文。',
 };
 
 export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {

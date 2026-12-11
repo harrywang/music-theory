@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { labels } from '@/lib/labels';
 
-// This site's source. Not published yet: update this when the repo goes up.
+// This site's source.
 export const REPO_URL = 'https://github.com/harrywang/music-theory';
 
 /** "Made by Harry Wang" with a GitHub link, as on the imap-mcp site. */

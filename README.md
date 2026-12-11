@@ -1,73 +1,65 @@
-# Fundamentals of Music Theory: Original and Interactive Editions
+# Music Theory Library
 
-A website for the University of Edinburgh's open textbook
-[*Fundamentals of Music Theory*](https://doi.org/10.2218/ED.9781912669226) (Michael Edwards, John Kitchen,
-Nikki Moran, Zack Moir and Richard Worth, 2021), in two editions built from the same text:
+A website for open music theory textbooks, each in two editions built from the same text, in English and
+Simplified Chinese:
+
+| Book | Licence | Notes |
+|---|---|---|
+| [*Fundamentals of Music Theory*](https://doi.org/10.2218/ED.9781912669226), Michael Edwards, John Kitchen, Nikki Moran, Zack Moir and Richard Worth (The University of Edinburgh, 2021) | CC BY-SA 4.0 | [books/fundamentals](books/fundamentals/README.md) |
+| [*A Practical Approach to Understanding Music Theory*](https://una.pressbooks.pub/music-theory/), Charles Brooks (Digital Press at Collier Library, University of North Alabama, 2022) | CC BY-NC 4.0 | [books/practical](books/practical/README.md) |
 
 | Edition | What it is |
 |---|---|
-| **Original** | The book as published, converted from its Word file: every chapter, video-lecture link and transcript, with the book's own figures. |
-| **Interactive** | The same text with the music brought to life: 82 notation figures redrawn as scores you can play, loop, slow down and download as MIDI. Keyboards and guitar fretboards you can click to hear, and diagrams redrawn with Mermaid. |
-
-Both editions are also available in **Simplified Chinese** at `/zh`, with a language switcher. If you'd like the
-book in another language, [open an issue](https://github.com/harrywang/music-theory/issues/new).
+| **Original** | The book as published, converted from its source file, with the book's own figures. |
+| **Interactive** | The same text with the music brought to life: notation figures redrawn as scores you can play, loop, slow down and download as MIDI; keyboards and a guitar fretboard you can click to hear; diagrams redrawn with Mermaid. |
 
 ```
 cd web && pnpm install && pnpm dev      # http://localhost:3000 (Chinese: /zh)
 ```
 
+If you'd like a book in another language, [open an issue](https://github.com/harrywang/music-theory/issues/new).
+
 ## Features
 
-- **Two editions, one site.** A landing page offers both. A switcher at the top of the sidebar moves between them.
+- **One landing page, every book.** Each book has its own sidebar, About page and licence link. A switcher at the
+  top of the sidebar moves between the book's two editions.
 - **Playable notation** ([alphaTab](https://alphatab.net)), with play/pause, loop, metronome, count-in, speed
-  (50–125%), MIDI download and full screen. Covers treble, bass, alto and tenor clefs, grand staves, key and
-  time signatures, tuplets, ties, repeats and first/second-time endings.
+  (50–125%), MIDI download and full screen.
 - **Clickable instruments.** Piano keyboards and a guitar fretboard play each note. Blank versions reveal the name
   when you click, for find-the-note practice.
-- **Video lectures and transcripts.** Each section opens with a card linking to its University of Edinburgh lecture.
-  The transcript sits in a collapsible box at the end of the section.
-- **English and Simplified Chinese.** Every chapter, transcript and interface label is translated. Both editions
-  are at `/zh`, with a language switcher, and search works in both languages.
+- **Video lectures and transcripts**, where a book has them (Fundamentals): a card linking each lecture, and the
+  transcript in a collapsible box.
+- **English and Simplified Chinese.** Every chapter and interface label is translated, with a language switcher.
+  Search works in both languages.
 - **Search, dark mode and sidebar navigation**, from [Fumadocs](https://fumadocs.dev).
 
-## How it's built
+## Addresses
 
-**Libraries:**
+| Page | URL |
+|---|---|
+| Home | `/` (Chinese: `/zh`) |
+| A book's About page | `/docs/<book>` |
+| A chapter | `/docs/<book>/<edition>/<chapter>`, e.g. `/docs/practical/interactive/modes` |
+| An edition | `/docs/<book>/<edition>` opens its first chapter |
 
-- **[alphaTab](https://alphatab.net) 1.9** (`@coderline/alphatab`) draws the notation from
-  [alphaTex](https://alphatab.net/docs/alphatex/introduction) and plays it as MIDI. It handles the synthesizer,
-  cursor, loop, metronome, count-in, speed and MIDI export. It comes with the Bravura music font and the Sonivox
-  soundfont, copied to `web/public/alphatab`.
-- **[Mermaid](https://mermaid.js.org)** draws the diagrams.
-- **[Next.js](https://nextjs.org)** and **[Fumadocs](https://fumadocs.dev)** run the site: pages, MDX, search,
-  sidebar, dark mode and language switching.
-- **[pandoc](https://pandoc.org)** converts the Word file.
-
-**Written for this project:**
-
-- **The score player around alphaTab** (`web/components/mdx/score-player.tsx`). It provides the controls, plus:
-  - each score is drawn only as it nears the screen;
-  - the soundfont loads only on first play;
-  - only one score plays at a time;
-  - redrawing for dark mode;
-  - a full-screen view.
-- **The piano keyboard and guitar fretboard** (`piano.tsx`, `guitar.tsx`). The fretboard has fret spacing like a
-  real neck.
-- **The sound of clicked notes** (`web/lib/synth.ts`). It is a small Web Audio synth: a triangle wave plus an
-  octave sine, with a short attack and a fade. So clicks need no soundfont and sound immediately.
-- **The content pipeline and checks** (`web/scripts/`) and the pandoc filter and script (`tools/`).
-- **All 90 figure blocks** in `chapters-v2/`, transcribed by hand from the book's figures.
+Fundamentals was once the only book, at `/docs/original/...` and `/docs/interactive/...`. Those addresses, in both
+languages, redirect to `/docs/fundamentals/...` (`web/next.config.mjs`), so older links, the Riffalo app's among
+them, keep working. The redirects are temporary (307) for now.
 
 ## Repository layout
 
 ```
-chapters/        Original edition: Markdown generated from the book's Word file, plus images/ (102 figures)
-chapters-v2/     Interactive edition: a copy of chapters/, hand-edited with figure blocks (below)
-chapters-zh/     Simplified Chinese translation of chapters-v2/ (serves both editions), + GLOSSARY.md
-tools/           convert.py + docx-filter.lua: Word -> chapters/ (pandoc)
-web/             the website (Next.js 16, Fumadocs, Tailwind/shadcn, alphaTab, Mermaid)
+books/
+  fundamentals/   Fundamentals of Music Theory
+  practical/      A Practical Approach to Understanding Music Theory
+    book.mjs        what the site needs to know about the book (below)
+    chapters/       Original edition: Markdown converted from the book, plus images/ (and images/sizes.json)
+    chapters-v2/    Interactive edition: a copy of chapters/ with figure blocks after the figures (optional)
+    chapters-zh/    Simplified Chinese translation of chapters-v2/, serving both editions (optional), + GLOSSARY.md
+    tools/          the book's converter (pandoc)
+    LICENSE-CONTENT the book's licence
+web/              the website (Next.js 16, Fumadocs, Tailwind/shadcn, alphaTab, Mermaid), shared by every book
 ```
-
 
 ## Running the site
 
@@ -78,24 +70,64 @@ cd web
 pnpm install
 pnpm dev                  # development server, http://localhost:3000 (Chinese: /zh)
 pnpm build && pnpm start  # production build
-pnpm check:scores         # validate every figure block in chapters-v2/
-pnpm check:zh             # check chapters-zh/ keeps the structure of chapters-v2/
+pnpm check:scores         # validate every figure block
+pnpm copy:blocks          # copy the figure blocks of chapters-v2/ into chapters-zh/
+pnpm check:zh             # check each chapters-zh/ keeps the structure of its source
 pnpm lint
 ```
 
-`dev` and `build` first run `web/scripts/sync-content.mjs`. It turns `chapters/` and `chapters-v2/` into MDX under
-`web/content/docs/{original,interactive}` (`*.mdx`), and `chapters-zh/` into the Chinese pages for both editions
-(`*.zh.mdx`). It also copies the figures to `web/public/images/<edition>`, and alphaTab's script, music font and
-soundfont to `web/public/alphatab`. Those folders are generated: **edit `chapters*/`, never `web/content`.**
+The check scripts take an optional `book/file` filter, such as `fundamentals`, `practical/08` or `03`.
 
-Interface text for the site's own components (player buttons, video cards, transcript boxes, instrument captions,
-footer) is in `web/lib/labels.ts`, in English and Chinese. Fumadocs' own interface (search, theme, table of
-contents) uses its built-in Chinese preset.
+`dev` and `build` first run `web/scripts/sync-content.mjs`, which reads every `books/*/book.mjs` and:
+
+- turns `chapters/` and `chapters-v2/` into MDX under `web/content/docs/<book>/{original,interactive}`, and
+  `chapters-zh/` into the Chinese pages (`*.zh.mdx`);
+- writes each book's About page from its `book.mjs`;
+- writes `web/content/books.json`, which the home page and the book layouts read;
+- copies the figures to `web/public/images/<book>/<edition>`, and alphaTab's files to `web/public/alphatab`.
+
+Those folders are generated: **edit `books/`, never `web/content`.** Interface text for the site's own components
+is in `web/lib/labels.ts`, in English and Chinese.
+
+## Adding a book
+
+Make a folder `books/<slug>/`. The slug becomes the book's URL, so keep it short. It can't be `docs`, `api`, `zh`,
+`en`, `images`, `alphatab`, `original` or `interactive`. Then add:
+
+1. **`chapters/`**: the book converted to Markdown, one file per chapter, named `NN-name.md` and starting with an
+   `# H1`, plus `images/`. Link chapters to each other as `NN-name.md#heading`. An optional `images/sizes.json`
+   (`{"figure.png": 240}`) gives each figure's printed width in pixels, so small symbols stay small.
+2. **`book.mjs`**, which default-exports:
+
+   | Field | |
+   |---|---|
+   | `order` | Position on the home page |
+   | `title`, `short` | Full and short title, `{ en, zh }`. The short one heads the sidebar |
+   | `authors`, `intro` | `{ en, zh }`, for the home page card |
+   | `license` | `{ name, url }`, e.g. `{ name: 'CC BY 4.0', url: '…' }`, shown on the card and in the nav |
+   | `source` | `{ url }` of the original |
+   | `start` | Slug of the chapter the edition buttons open |
+   | `chapters` | `{ 'NN-name': { slug, title?, description } }` for every file. `title` and `description` are `{ en, zh }`; without a `title`, the file's H1 is used |
+   | `parts` | Optional: `{ 'NN-name': { en, zh } }`, a sidebar separator before that chapter |
+   | `editions` | Optional: `{ original, interactive }`, each with a `description` for the edition switcher and `features` for the home page card (`{ en: [...], zh: [...] }`) |
+   | `about` | `{ en, zh }` Markdown for the book's About page. `{{original}}` and `{{interactive}}` become the editions' links |
+   | `zhTitle(h1)` | Optional: turns a Chinese chapter's H1 into its sidebar title |
+
+   `books/practical/book.mjs` is a complete example.
+3. **`LICENSE-CONTENT`** with the book's licence, and a **`README.md`** with how the book was converted.
+4. Optionally **`chapters-v2/`** (the Interactive edition) and **`chapters-zh/`** (the translation). A book with
+   only `chapters/` has only the Original edition; one without `chapters-zh/` shows English on the Chinese site.
+
+Nothing under `web/` needs to change. Run `pnpm build` and check the book in both languages.
+
+Only add books whose licence allows them to be shared and adapted. Keep each book's licence with it: books under
+different licences sit side by side here, but their text must never be mixed.
 
 ## Editing the Interactive Edition
 
-In `chapters-v2/`, a figure line followed by a fenced block is replaced on the site by a redrawn, interactive
-version. The figure line stays in the Markdown as a reference to the original, which the Original edition shows.
+In a book's `chapters-v2/`, a figure line followed by a fenced block is replaced on the site by a redrawn,
+interactive version. The figure line stays in the Markdown as a reference to the original, which the Original
+edition shows.
 
 ````markdown
 ![Figure: Rudiments: Naming the notes](images/image5.png)
@@ -109,79 +141,53 @@ version. The figure line stays in the Markdown as a reference to the original, w
 
 | Block | Renders | Body |
 |---|---|---|
-| ` ```alphatex ` | A notation player | [alphaTex](https://alphatab.net/docs/alphatex/introduction). A piano track with one staff is added unless the block starts its own `\track` (e.g. a grand staff with two `\staff {score}`). |
+| ` ```alphatex ` | A notation player | [alphaTex](https://alphatab.net/docs/alphatex/introduction). A piano track with one staff is added unless the block starts its own `\track` (a grand staff, or a one-line rhythm staff). Dynamics (`{dy p}`) are drawn only in scores that set them. |
 | ` ```piano ` | A clickable keyboard | `FROM TO [mode]`, e.g. `C4 C5 book`. Modes: `book` (names as the book prints them), `labels` (adds enharmonic names), `blank` (click to reveal). |
 | ` ```guitar ` | A clickable fretboard, standard tuning | `[frets] [mode]`, e.g. `12 names`. Modes: `names`, `blank`. |
 | ` ```mermaid ` | A diagram | [Mermaid](https://mermaid.js.org) source. |
 
-Run `pnpm check:scores` after editing. It parses every block and checks that each one follows a figure line.
-`pnpm check:scores -- --notes` prints each score bar by bar (pitch, duration, labels), for comparing against the
-figure.
-
-Figures that are photos, non-musical diagrams, or excerpts of copyrighted songs have no block, and both editions
-show the book's image.
+Run `pnpm check:scores` after editing (`-- --notes` prints each score bar by bar, to compare with the figure), then
+`pnpm copy:blocks` to put the same blocks in the Chinese chapters.
 
 ## Chinese translation
 
-`chapters-zh/` translates `chapters-v2/`, chapter for chapter. Terms follow `chapters-zh/GLOSSARY.md`; note names,
-chord symbols, Roman numerals and T/S stay as in English. One translation serves both editions. The Chinese
-Interactive Edition uses it as is. The Chinese Original drops the figure blocks, so the book's figures show, as in
-English. Chinese pages are served at `/zh/docs/...`, and an untranslated chapter falls back to English.
+A book's `chapters-zh/` translates its `chapters-v2/`, chapter for chapter, following its `GLOSSARY.md`. Both
+glossaries start from the same terms, so the books use the same words. One translation serves both editions: the
+Chinese Original drops the figure blocks, so the book's figures show. An untranslated chapter falls back to English.
 
-The translation keeps the source's structure, so the site can map cross-reference anchors to the Chinese headings:
+The translation keeps the source's structure, so links to a heading work in both languages:
 
-- the same headings, at the same levels and in the same order,
-- the same fixed Chinese heading for every transcript, and the same Chinese "Video:" prefix on every video line
-  (the exact strings are matched in `web/scripts/sync-content.mjs`),
-- every figure line and figure block copied unchanged (blocks byte for byte).
+- the same headings, at the same levels and in the same order;
+- every figure line and figure block unchanged (blocks byte for byte; text inside Mermaid diagrams stays English);
+- for Fundamentals, the same video links and transcript timestamps.
 
-`pnpm check:zh` verifies this and flags untranslated English. **If you change an English chapter in
-`chapters-v2/`, update its Chinese copy too.**
+`pnpm check:zh` verifies this and flags untranslated English. **If you change an English chapter, update its
+Chinese copy too.** Each book's README has its own translation notes.
 
-Translation notes:
+## How it's built
 
-- **Mnemonics.** English-only mnemonics (Every Good Boy Deserves Fruit, the order-of-sharps sentences) stay in
-  English with the letters and a Chinese gloss.
-- **Titles.** Song and work titles use the established Chinese title where there is one, with the
-  English on first mention.
-- **Lyrics.** Quoted song lyrics are not translated: a short Chinese note saying the lyrics are not translated stands in their place.
-- **Source errors.** Obvious errors in the source are kept as printed, as in the English.
+- **[alphaTab](https://alphatab.net) 1.9** (`@coderline/alphatab`) draws the notation from alphaTex and plays it as
+  MIDI, with the Bravura music font and the Sonivox soundfont.
+- **[Mermaid](https://mermaid.js.org)** draws the diagrams.
+- **[Next.js](https://nextjs.org)** and **[Fumadocs](https://fumadocs.dev)** run the site.
+- **[pandoc](https://pandoc.org)** converts the books.
 
-## Regenerating the Original Edition
-
-`chapters/` is already converted and committed, so you only need this to redo the conversion. The Word file is not
-in the repository. Get the book's `.docx` from its [DOI page](https://doi.org/10.2218/ED.9781912669226), save it in
-the repository root as `Fundamentals+of+Music+Theory.docx` (ignored by git), then run:
-
-```sh
-python3 -I tools/convert.py     # needs pandoc
-```
-
-This rebuilds `chapters/` and overwrites any hand edits there. It never touches `chapters-v2/`.
-The pandoc filter (`tools/docx-filter.lua`):
-
-- turns video-transcript tables into timestamped paragraphs,
-- flattens the book's real tables into Markdown tables,
-- moves stray spaces out of bold/italic markers,
-- records each figure's display width (`chapters/images/sizes.json`), so the site shows figures at their printed size.
-
-`convert.py` then:
-
-- splits the book into one file per topic,
-- drops the Word table of contents,
-- fixes heading levels and numbering,
-- rewrites cross-references as links,
-- adds alt text to the figures.
+Written for this project: the score player around alphaTab (`web/components/mdx/score-player.tsx`: lazy drawing,
+soundfont on first play, one score at a time, dark mode, full screen), the piano and guitar (`piano.tsx`,
+`guitar.tsx`), a small Web Audio synth for clicked notes (`web/lib/synth.ts`), the content pipeline and checks
+(`web/scripts/`), each book's converter, and every figure block, transcribed by hand from the books' figures.
 
 ## Licence and credits
 
-The book is © Michael Edwards, John Kitchen, Nikki Moran, Zack Moir, Richard Worth and the University of Edinburgh.
-It is published under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) unless otherwise indicated.
-DOI: [10.2218/ED.9781912669226](https://doi.org/10.2218/ED.9781912669226). The book's content in this repository
-(`chapters/`, `chapters-v2/`, `chapters-zh/`) is shared under the same licence ([LICENSE-CONTENT](LICENSE-CONTENT)).
-That covers both editions, the redrawn figures and the Chinese translation. The site's code (`web/`, `tools/`) is
-under the [MIT License](LICENSE). The translation
-is unofficial; the English book is authoritative. The video lectures are hosted by the
-University of Edinburgh and are not included.
+Each book's content (`books/<book>/chapters*/`) is under the book's own licence, in its `LICENSE-CONTENT`, which
+also covers its redrawn figures and Chinese translation:
+
+- *Fundamentals of Music Theory* © Michael Edwards, John Kitchen, Nikki Moran, Zack Moir, Richard Worth and the
+  University of Edinburgh, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- *A Practical Approach to Understanding Music Theory* © 2022 Charles B. Brooks,
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): not for commercial use.
+
+The site's code (`web/`, `books/*/tools/`) is under the [MIT License](LICENSE). The translations are unofficial;
+the English books are authoritative.
 
 Made by [Harry Wang](https://harrywang.me/).

@@ -1,2 +1,2 @@
-export const appName = 'Fundamentals of Music Theory';
+export const appName = 'Music Theory Library';
 export const docsRoute = '/docs';

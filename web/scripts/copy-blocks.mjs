@@ -1,15 +1,12 @@
-// Copy the figure blocks (```alphatex / piano / guitar / mermaid) of chapters-v2/ into chapters-zh/, after the same
+// Copy the figure blocks (```alphatex / piano / guitar / mermaid) of each book's chapters-v2/ into its chapters-zh/,
+// after the same
 // figure. Figures are matched by position: check-zh.mjs keeps them in the same order in both languages.
 // A block already in chapters-zh/ is replaced, so this can be re-run after editing a block in English.
-// Run: node scripts/copy-blocks.mjs [file-substring]
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+// Run: node scripts/copy-blocks.mjs [book/][file-substring]   e.g. practical/08
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { loadBooks, chapterFiles } from './books.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const root = join(here, '..', '..');
-const en = join(root, 'chapters-v2');
-const zh = join(root, 'chapters-zh');
 const filter = process.argv[2] ?? '';
 
 const FIGURE = /^!\[[^\]]*\]\(images\/[^)]+\)/;
@@ -34,7 +31,14 @@ function figures(lines) {
 }
 
 let changed = 0;
-for (const file of readdirSync(en).filter((f) => /^\d\d-.*\.md$/.test(f) && f.includes(filter)).sort()) {
+const targets = [];
+for (const book of await loadBooks()) {
+  const v2 = book.editions.find((e) => e.slug === 'interactive');
+  if (!v2 || !book.zhDir) continue;
+  for (const f of chapterFiles(v2.dir)) if (`${book.slug}/${f}`.includes(filter)) targets.push([v2.dir, book.zhDir, f]);
+}
+
+for (const [en, zh, file] of targets) {
   if (!existsSync(join(zh, file))) continue;
   const a = figures(readFileSync(join(en, file), 'utf8').split('\n'));
   const lines = readFileSync(join(zh, file), 'utf8').split('\n');

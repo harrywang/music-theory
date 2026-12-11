@@ -1,7 +1,3 @@
-.DS_Store
-.playwright-mcp/
 __pycache__/
 # the book's EPUB: download it to re-run tools/convert.py (see README)
 *.epub
-.vercel
-.env*

@@ -55,6 +55,10 @@ function colors(dark: boolean) {
   };
 }
 
+// alphaTab marks every score's first note with a default dynamic: draw dynamics only for scores that set them
+// ({dy p}, {dy ff} ...), such as the dynamics figures.
+const SHOWS_DYNAMICS = /\bdy\s+[pmf]+\b/;
+
 export function ScorePlayer({ tex, image, alt }: { tex: string; image?: string; alt?: string }) {
   const t = labels(useI18n().locale);
   const host = useRef<HTMLDivElement>(null);
@@ -117,7 +121,7 @@ export function ScorePlayer({ tex, image, alt }: { tex: string; image?: string; 
             // laying out a few bars.
             core: { fontDirectory: abs(`${BASE}/font/`), scriptFile: abs(SCRIPT), tex: true, useWorkers: false },
             display: { scale: 0.85, padding: [8, 8, 8, 8], justifyLastSystem: true, resources: colors(dark) },
-            notation: { elements: { scoreTitle: false, scoreSubTitle: false, trackNames: false, guitarTuning: false, effectDynamics: false, effectTempo: false } },
+            notation: { elements: { scoreTitle: false, scoreSubTitle: false, trackNames: false, guitarTuning: false, effectDynamics: SHOWS_DYNAMICS.test(tex), effectTempo: false } },
             player: {
               playerMode: 'Disabled',
               soundFont: abs(`${BASE}/sonivox.sf2`),

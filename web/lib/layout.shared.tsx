@@ -1,8 +1,9 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
 import { uiTranslations } from 'fumadocs-ui/i18n';
 import { zhCN } from '@fumadocs/language/zh-cn';
-import { i18n } from './i18n';
+import { i18n, localePath } from './i18n';
 import { appName } from './shared';
+import { type Book, t } from './books';
 
 export const translations = i18n
   .translations()
@@ -15,22 +16,19 @@ export const translations = i18n
 
 export const siteName: Record<string, string> = {
   en: appName,
-  zh: '乐理基础',
+  zh: '乐理文库',
 };
 
-export function baseOptions(lang: string): BaseLayoutProps {
+/** The nav: the site's name on the home page; in a book, the book's short name and its licence. */
+export function baseOptions(lang: string, book?: Book): BaseLayoutProps {
   return {
     i18n: i18n.languages.length > 1, // language switcher
     nav: {
-      title: siteName[lang] ?? appName,
-      url: lang === i18n.defaultLanguage ? '/' : `/${lang}`,
+      title: book ? t(book.short, lang) : (siteName[lang] ?? appName),
+      url: localePath(lang, '/'),
     },
-    links: [
-      {
-        text: 'CC BY-SA 4.0',
-        url: 'https://creativecommons.org/licenses/by-sa/4.0/',
-        external: true,
-      },
-    ],
+    links: book
+      ? [{ text: book.license.name, url: book.license.url, external: true }]
+      : [],
   };
 }

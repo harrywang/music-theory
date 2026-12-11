@@ -1,16 +1,14 @@
-// Validate every ```alphatex block in ../chapters-v2 (the interactive edition).
-// Run: node scripts/check-scores.mjs [file-substring] [--notes]
+// Validate the figure blocks of every book's interactive edition (books/<book>/chapters-v2).
+// Run: node scripts/check-scores.mjs [book/][file-substring] [--notes]   e.g. practical/08, fundamentals, 03
 //  - the block parses with alphaTab (with the header the site adds);
 //  - it sits right after a figure line (![..](images/..)), so the site can put the original behind a toggle;
 //  - --notes prints each block's notes per bar (scientific pitch, duration, text), to compare with the figure.
 // Also checks every ```piano block ("from to [mode]") follows a figure and names valid notes.
-import { readFileSync, readdirSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import * as at from '@coderline/alphatab';
+import { loadBooks, chapterFiles } from './books.mjs';
 
-const here = dirname(fileURLToPath(import.meta.url));
-const dir = join(here, '..', '..', 'chapters-v2');
 const HEADER = '\\track "Piano" \\instrument 0\n\\staff {score}\n';
 const header = (tex) => (/\\track\b/.test(tex) ? '' : HEADER);
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
@@ -29,8 +27,15 @@ const filter = args.find((a) => !a.startsWith('--')) ?? '';
 let ok = 0;
 let bad = 0;
 
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.md') && f.includes(filter)).sort()) {
-  const lines = readFileSync(join(dir, file), 'utf8').split('\n');
+const targets = [];
+for (const book of await loadBooks()) {
+  const v2 = book.editions.find((e) => e.slug === 'interactive');
+  if (!v2) continue;
+  for (const f of chapterFiles(v2.dir)) if (`${book.slug}/${f}`.includes(filter)) targets.push([v2.dir, f, `${book.slug}/${f}`]);
+}
+
+for (const [dir, f, file] of targets) {
+  const lines = readFileSync(join(dir, f), 'utf8').split('\n');
   for (let i = 0; i < lines.length; i++) {
     const m = /^```(alphatex|piano|guitar|mermaid)\s*$/.exec(lines[i]);
     if (!m) continue;
